@@ -1,0 +1,1 @@
+"""ChangeKaro backend application."""
