@@ -256,10 +256,14 @@ def html_to_pdf(input_paths: list[Path], options: dict, workspace: Workspace) ->
     try:
         from weasyprint import HTML
 
+        def _safe_url_fetcher(url: str, *args, **kwargs):
+            # Block external HTTP(S) and local file:// SSRF during HTML-to-PDF rendering.
+            raise ValueError(f"External or local resource access is disabled: {url}")
+
         produced: list[Path] = []
         for path in input_paths:
             target = workspace.processing / f"{path.stem}.pdf"
-            HTML(filename=str(path)).write_pdf(str(target))
+            HTML(filename=str(path), url_fetcher=_safe_url_fetcher).write_pdf(str(target))
             produced.append(target)
 
         target = workspace.outputs / "webpage.pdf"

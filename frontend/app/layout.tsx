@@ -7,9 +7,24 @@ import Footer from "@/components/Footer";
 import { FileStoreProvider } from "@/components/FileStore";
 
 export const metadata: Metadata = {
-  title: "ChangeKaro — Every PDF Tool You Need. Completely Free.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://change-karo-u4y4.vercel.app"),
+  title: {
+    default: "ChangeKaro — Every PDF Tool You Need. Completely Free.",
+    template: "%s | ChangeKaro",
+  },
   description:
     "Convert, edit, organize, compress and manage PDF documents for free. No account, no subscriptions, no unnecessary complications.",
+  openGraph: {
+    title: "ChangeKaro — Every PDF Tool You Need. Completely Free.",
+    description:
+      "Merge, split, compress, convert, edit, watermark, and secure PDF documents online for free.",
+    type: "website",
+    locale: "en_IN",
+    siteName: "ChangeKaro",
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
