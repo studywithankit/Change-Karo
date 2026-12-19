@@ -62,6 +62,89 @@ def add_page_numbers(input_paths: list[Path], options: dict, workspace: Workspac
     return Output.single(target, "numbered.pdf", "application/pdf")
 
 
+_FONT_MAP = {
+    ("helv", False, False): "helv",
+    ("helv", True, False): "hebo",
+    ("helv", False, True): "heit",
+    ("helv", True, True): "hebi",
+    ("tiro", False, False): "tiro",
+    ("tiro", True, False): "tibo",
+    ("tiro", False, True): "tiit",
+    ("tiro", True, True): "tibi",
+    ("cour", False, False): "cour",
+    ("cour", True, False): "cobo",
+    ("cour", False, True): "coit",
+    ("cour", True, True): "cobi",
+}
+
+
+def _resolve_pages(total: int, page_mode: str, custom_pages: str) -> list[int]:
+    """Return 0-based page indices for the requested page selection."""
+    mode = (page_mode or "all").strip().lower()
+    if mode == "all":
+        return list(range(total))
+    if mode == "first":
+        return [0] if total > 0 else []
+    if mode == "last":
+        return [total - 1] if total > 0 else []
+    if mode == "odd":
+        return [i for i in range(total) if (i + 1) % 2 == 1]
+    if mode == "even":
+        return [i for i in range(total) if (i + 1) % 2 == 0]
+    if mode == "custom":
+        raw = (custom_pages or "").strip()
+        if not raw:
+            raise ValueError("Enter a custom page range (e.g. 1-3, 5).")
+        selected: set[int] = set()
+        for part in raw.split(","):
+            token = part.strip()
+            if not token:
+                raise ValueError(f"Invalid page range: '{raw}'.")
+            if "-" in token:
+                bounds = token.split("-")
+                if len(bounds) != 2 or not bounds[0].strip().isdigit() or not bounds[1].strip().isdigit():
+                    raise ValueError(f"Invalid page range: '{token}'.")
+                start, end = int(bounds[0].strip()), int(bounds[1].strip())
+                if start < 1 or end < start or end > total:
+                    raise ValueError(f"Page range '{token}' is out of bounds (1-{total}).")
+                selected.update(range(start - 1, end))
+            else:
+                if not token.isdigit():
+                    raise ValueError(f"Invalid page number: '{token}'.")
+                num = int(token)
+                if num < 1 or num > total:
+                    raise ValueError(f"Page {num} is out of bounds (1-{total}).")
+                selected.add(num - 1)
+        return sorted(selected)
+    raise ValueError(f"Unsupported page selection mode: '{page_mode}'.")
+
+
+def _anchor_center(rect, position: str, elem_w: float, elem_h: float, custom_x: float, custom_y: float, offset_x: float, offset_y: float) -> tuple[float, float]:
+    """Compute the (cx, cy) center point on a page rect for a given position."""
+    margin = 24.0
+    pos = (position or "center").strip().lower()
+    if pos == "custom":
+        cx = rect.x0 + rect.width * (max(0.0, min(100.0, custom_x)) / 100.0)
+        cy = rect.y0 + rect.height * (max(0.0, min(100.0, custom_y)) / 100.0)
+        return cx + offset_x, cy + offset_y
+
+    if "left" in pos:
+        cx = rect.x0 + margin + elem_w / 2.0
+    elif "right" in pos:
+        cx = rect.x1 - margin - elem_w / 2.0
+    else:
+        cx = rect.x0 + rect.width / 2.0
+
+    if "top" in pos:
+        cy = rect.y0 + margin + elem_h / 2.0
+    elif "bottom" in pos:
+        cy = rect.y1 - margin - elem_h / 2.0
+    else:
+        cy = rect.y0 + rect.height / 2.0
+
+    return cx + offset_x, cy + offset_y
+
+
 def watermark_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> Output:
     try:
         import fitz
@@ -73,52 +156,133 @@ def watermark_pdf(input_paths: list[Path], options: dict, workspace: Workspace) 
         return watermark_text(input_paths, options, workspace)
 
     document = _document(input_paths[0])
-    mode = str(options.get("mode", "text")).lower()
-    opacity = max(0.05, min(1.0, float(options.get("opacity", 0.25))))
-    position = str(options.get("position", "center")).lower()
-    angle = int(options.get("rotation", 0))
-    size = float(options.get("font_size", 48))
+    try:
+        total_pages = len(document)
+        if total_pages == 0:
+            raise ValueError("The PDF has no pages.")
 
-    for page in document:
-        rect = page.rect
+        mode = str(options.get("mode", "text")).strip().lower()
+        opacity = max(0.0, min(1.0, float(options.get("opacity", 0.25))))
+        position = str(options.get("position", "center")).strip().lower()
+        angle = max(-360.0, min(360.0, float(options.get("rotation", 0))))
+        custom_x = float(options.get("custom_x", 50))
+        custom_y = float(options.get("custom_y", 50))
+        offset_x = float(options.get("offset_x", 0))
+        offset_y = float(options.get("offset_y", 0))
+        repeat = bool(options.get("repeat", False))
+        spacing_x = max(20.0, float(options.get("spacing_x", 120)))
+        spacing_y = max(20.0, float(options.get("spacing_y", 120)))
+        page_mode = str(options.get("page_mode", "all"))
+        custom_pages = str(options.get("pages", ""))
+
+        target_indices = _resolve_pages(total_pages, page_mode, custom_pages)
+
         if mode == "text":
             text = str(options.get("text", "CONFIDENTIAL"))
-            text_width = float(fitz.get_text_length(text, fontname="helv", fontsize=size))
-            if position == "top-left":
-                point = (20, size + 15)
-            elif position == "bottom-right":
-                point = (max(20, rect.width - text_width - 20), rect.height - 20)
-            else:
-                point = (max(20, (rect.width - text_width) / 2), rect.height / 2)
-            morph = (fitz.Matrix(angle), fitz.Point(point[0], point[1])) if angle else None
-            page.insert_text(
-                point,
-                text,
-                fontname="helv",
-                fontsize=size,
-                color=_color(options.get("color", "#E63946"), opacity),
-                morph=morph,
-            )
-        else:
+            if not text.strip():
+                raise ValueError("Watermark text cannot be empty.")
+            size = max(6.0, min(240.0, float(options.get("font_size", 48))))
+            family = str(options.get("font_family", "helv")).strip().lower()
+            if family not in {"helv", "tiro", "cour"}:
+                family = "helv"
+            bold = bool(options.get("bold", False))
+            italic = bool(options.get("italic", False))
+            fontname = _FONT_MAP.get((family, bold, italic), "helv")
+            color = _color(options.get("color", "#E63946"), 1.0)
+            text_w = float(fitz.get_text_length(text, fontname=fontname, fontsize=size))
+            text_h = size
+
+            for idx in target_indices:
+                if opacity <= 0.0:
+                    continue
+                page = document[idx]
+                rect = page.rect
+                if repeat:
+                    step_x = max(40.0, text_w + spacing_x)
+                    step_y = max(40.0, text_h + spacing_y)
+                    y = rect.y0 + step_y / 2.0
+                    while y < rect.y1 + step_y / 2.0:
+                        x = rect.x0 + step_x / 2.0
+                        while x < rect.x1 + step_x / 2.0:
+                            origin = fitz.Point(x - text_w / 2.0, y + text_h * 0.35)
+                            morph = (fitz.Point(x, y), fitz.Matrix(angle)) if angle else None
+                            page.insert_text(
+                                origin,
+                                text,
+                                fontname=fontname,
+                                fontsize=size,
+                                color=color,
+                                fill_opacity=opacity,
+                                morph=morph,
+                            )
+                            x += step_x
+                        y += step_y
+                else:
+                    cx, cy = _anchor_center(rect, position, text_w, text_h, custom_x, custom_y, offset_x, offset_y)
+                    origin = fitz.Point(cx - text_w / 2.0, cy + text_h * 0.35)
+                    morph = (fitz.Point(cx, cy), fitz.Matrix(angle)) if angle else None
+                    page.insert_text(
+                        origin,
+                        text,
+                        fontname=fontname,
+                        fontsize=size,
+                        color=color,
+                        fill_opacity=opacity,
+                        morph=morph,
+                    )
+        elif mode == "image":
             image_paths = [path for path in input_paths[1:] if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
             if not image_paths:
-                raise ValueError("Upload a PNG or JPG image to use as a watermark.")
-            scale = max(0.05, min(1.0, float(options.get("scale", 0.35))))
-            width = rect.width * scale
-            height = width / 3
-            if position == "top-left":
-                target_rect = fitz.Rect(10, 10, 10 + width, 10 + height)
-            elif position == "bottom-right":
-                target_rect = fitz.Rect(rect.width - width - 10, rect.height - height - 10, rect.width - 10, rect.height - 10)
-            else:
-                cx, cy = rect.width / 2, rect.height / 2
-                target_rect = fitz.Rect(cx - width / 2, cy - height / 2, cx + width / 2, cy + height / 2)
-            page.insert_image(target_rect, filename=str(image_paths[0]), overlay=True, keep_proportion=True)
+                raise ValueError("Upload a PNG, JPG, or WEBP image to use as a watermark.")
 
-    target = workspace.outputs / "watermarked.pdf"
-    document.save(str(target), garbage=4, deflate=True)
-    document.close()
-    return Output.single(target, "watermarked.pdf", "application/pdf")
+            from PIL import Image
+
+            with Image.open(image_paths[0]) as img:
+                if img.width > 8000 or img.height > 8000:
+                    raise ValueError("Watermark image dimensions are too large (max 8000x8000).")
+                rgba = img.convert("RGBA")
+                if opacity < 1.0:
+                    alpha = rgba.getchannel("A").point(lambda a: int(a * opacity))
+                    rgba.putalpha(alpha)
+                if angle != 0:
+                    rgba = rgba.rotate(-angle, expand=True, resample=Image.Resampling.BICUBIC)
+                prepared_path = workspace.temp / "watermark_prepared.png"
+                rgba.save(prepared_path, format="PNG")
+                img_w, img_h = rgba.size
+
+            scale = max(0.05, min(1.0, float(options.get("scale", 0.35))))
+            aspect = img_h / max(1, img_w)
+
+            for idx in target_indices:
+                if opacity <= 0.0:
+                    continue
+                page = document[idx]
+                rect = page.rect
+                w = rect.width * scale
+                h = w * aspect
+                if repeat:
+                    step_x = max(40.0, w + spacing_x)
+                    step_y = max(40.0, h + spacing_y)
+                    y = rect.y0 + step_y / 2.0
+                    while y < rect.y1 + step_y / 2.0:
+                        x = rect.x0 + step_x / 2.0
+                        while x < rect.x1 + step_x / 2.0:
+                            target_rect = fitz.Rect(x - w / 2.0, y - h / 2.0, x + w / 2.0, y + h / 2.0)
+                            page.insert_image(target_rect, filename=str(prepared_path), overlay=True, keep_proportion=True)
+                            x += step_x
+                        y += step_y
+                else:
+                    cx, cy = _anchor_center(rect, position, w, h, custom_x, custom_y, offset_x, offset_y)
+                    target_rect = fitz.Rect(cx - w / 2.0, cy - h / 2.0, cx + w / 2.0, cy + h / 2.0)
+                    page.insert_image(target_rect, filename=str(prepared_path), overlay=True, keep_proportion=True)
+        else:
+            raise ValueError(f"Unsupported watermark mode: '{mode}'.")
+
+        target = workspace.outputs / "watermarked.pdf"
+        document.save(str(target), garbage=4, deflate=True)
+        return Output.single(target, "watermarked.pdf", "application/pdf")
+    finally:
+        document.close()
 
 
 def crop_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> Output:
