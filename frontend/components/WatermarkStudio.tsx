@@ -5,6 +5,7 @@ import { useDropzone } from "react-dropzone";
 import { Download, FileUp, Image as ImageIcon, Loader2, RotateCcw, Trash2, Type } from "lucide-react";
 
 import { createJob, downloadUrl, getJob } from "@/lib/api";
+import { OpenInEditorCard } from "@/components/OpenInEditorCard";
 
 type Mode = "text" | "image";
 type Position =
@@ -569,6 +570,8 @@ export function WatermarkStudio() {
           </div>
         </div>
       </div>
+
+      <OpenInEditorCard file={pdfFile} />
     </div>
   );
 }

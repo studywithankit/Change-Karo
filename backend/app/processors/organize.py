@@ -22,6 +22,8 @@ def split_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> O
     reader = read_pdf(input_paths[0])
     total = len(reader.pages)
     mode = str(options.get("mode", "individual")).lower()
+    prefix = str(options.get("prefix", "")).strip() or "part"
+    prefix = "".join(c if c.isalnum() or c in "-_" else "_" for c in prefix).strip("_") or "part"
 
     groups: list[list[int]] = []
     if mode == "individual":
@@ -33,6 +35,19 @@ def split_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> O
                 groups.append(parse_pages(chunk, total, default_all=False))
         if not groups:
             raise ValueError("Enter one or more page ranges separated by semicolons.")
+    elif mode == "extract":
+        selected = parse_pages(options.get("pages"), total, default_all=False)
+        if not selected:
+            raise ValueError("Select at least one page to extract.")
+        groups = [selected]
+    elif mode == "interval":
+        try:
+            step = int(options.get("interval", 5))
+        except (TypeError, ValueError):
+            raise ValueError("Interval must be a positive whole number.")
+        if step < 1:
+            raise ValueError("Interval must be at least 1.")
+        groups = [list(range(start, min(start + step, total + 1))) for start in range(1, total + 1, step)]
     elif mode == "at":
         cuts = parse_pages(options.get("pages"), total, default_all=False)
         bounds = [1, *cuts, total + 1]
@@ -44,9 +59,10 @@ def split_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> O
     else:
         raise ValueError("Choose a valid split mode.")
 
+    pad = max(3, len(str(len(groups))))
     produced: list[OutputFile] = []
     for index, group in enumerate(groups, start=1):
-        name = f"part-{index}.pdf"
+        name = f"{prefix}_page_{index:0{pad}d}.pdf" if mode == "individual" else f"{prefix}_part_{index}.pdf"
         path = write_pdf(writer_for_pages(reader, group), workspace.outputs, name)
         produced.append(OutputFile(path, name, "application/pdf"))
 
@@ -54,9 +70,9 @@ def split_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> O
         return Output.single(produced[0].path, produced[0].name, produced[0].content_type)
 
     archive = zip_outputs(
-        [(item.path, item.name) for item in produced], workspace.outputs, "split-pages.zip"
+        [(item.path, item.name) for item in produced], workspace.outputs, f"{prefix}-split.zip"
     )
-    return Output.single(archive, "split-pages.zip", "application/zip")
+    return Output.single(archive, f"{prefix}-split.zip", "application/zip")
 
 
 def remove_pages(input_paths: list[Path], options: dict, workspace: Workspace) -> Output:
