@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import PdfEditor from "@/components/PdfEditor";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Full PDF Editor Online — Edit, Annotate & Organize PDFs",
   description:
