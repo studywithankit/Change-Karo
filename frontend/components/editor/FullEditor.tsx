@@ -44,6 +44,7 @@ import {
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import UploadDropzone from "@/components/UploadDropzone";
+import { useFileStore } from "@/components/FileStore";
 import { createJob, downloadUrl, formatBytes, getJob, renderPage, type Job } from "@/lib/api";
 import { translate, type Language, type MessageKey } from "@/lib/i18n";
 import { newId, type EditorOp, type EditorTool } from "@/components/editor/types";
@@ -102,7 +103,7 @@ export default function FullEditor() {
   const [language, setLanguage] = useState<Language>("en");
   const t = useCallback((key: MessageKey) => translate(language, key), [language]);
 
-  const [file, setFile] = useState<File | null>(null);
+  const { editorFile: file, setEditorFile: setFile } = useFileStore();
   const [images, setImages] = useState<File[]>([]);
   const [imageElements, setImageElements] = useState<HTMLImageElement[]>([]);
   const [pdfDocument, setPdfDocument] = useState<PDFDocumentProxy | null>(null);
@@ -396,7 +397,6 @@ export default function FullEditor() {
 
   function toBackendOperations(): Record<string, unknown>[] {
     return operations
-      .filter((operation) => operation.page === page)
       .map((operation) => {
         const common = {
           page: operation.page,

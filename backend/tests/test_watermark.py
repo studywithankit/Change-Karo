@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 
@@ -31,7 +32,7 @@ def _make_png(path: Path, size: tuple[int, int] = (200, 100), color=(255, 0, 0, 
 
 def test_text_watermark_all_positions_and_rotation(tmp_path: Path) -> None:
     pdf_path = _make_pdf(tmp_path / "sample.pdf", [(595, 842), (842, 595)])
-    ws = create_workspace("wmtest00000000000000000000000001")
+    ws = create_workspace(uuid4().hex)
     try:
         for pos in [
             "top-left", "top-center", "top-right",
@@ -57,8 +58,8 @@ def test_text_watermark_all_positions_and_rotation(tmp_path: Path) -> None:
                 },
                 ws,
             )
-            assert out.path.exists()
-            doc = fitz.open(str(out.path))
+            assert out.primary.path.exists()
+            doc = fitz.open(str(out.primary.path))
             assert len(doc) == 2
             assert "DRAFT" in doc[0].get_text()
             assert "DRAFT" in doc[1].get_text()
@@ -69,7 +70,7 @@ def test_text_watermark_all_positions_and_rotation(tmp_path: Path) -> None:
 
 def test_text_watermark_empty_raises(tmp_path: Path) -> None:
     pdf_path = _make_pdf(tmp_path / "sample.pdf")
-    ws = create_workspace("wmtest00000000000000000000000002")
+    ws = create_workspace(uuid4().hex)
     try:
         with pytest.raises(ValueError, match="empty"):
             watermark_pdf([pdf_path], {"mode": "text", "text": "   "}, ws)
@@ -79,14 +80,14 @@ def test_text_watermark_empty_raises(tmp_path: Path) -> None:
 
 def test_page_selection_and_invalid_ranges(tmp_path: Path) -> None:
     pdf_path = _make_pdf(tmp_path / "multi.pdf", [(595, 842)] * 4)
-    ws = create_workspace("wmtest00000000000000000000000003")
+    ws = create_workspace(uuid4().hex)
     try:
         out = watermark_pdf(
             [pdf_path],
             {"mode": "text", "text": "ONLY_ODD", "page_mode": "odd"},
             ws,
         )
-        doc = fitz.open(str(out.path))
+        doc = fitz.open(str(out.primary.path))
         assert "ONLY_ODD" in doc[0].get_text()
         assert "ONLY_ODD" not in doc[1].get_text()
         assert "ONLY_ODD" in doc[2].get_text()
@@ -98,7 +99,7 @@ def test_page_selection_and_invalid_ranges(tmp_path: Path) -> None:
             {"mode": "text", "text": "CUSTOM_P", "page_mode": "custom", "pages": "2-3"},
             ws,
         )
-        doc2 = fitz.open(str(out2.path))
+        doc2 = fitz.open(str(out2.primary.path))
         assert "CUSTOM_P" not in doc2[0].get_text()
         assert "CUSTOM_P" in doc2[1].get_text()
         assert "CUSTOM_P" in doc2[2].get_text()
@@ -118,7 +119,7 @@ def test_page_selection_and_invalid_ranges(tmp_path: Path) -> None:
 def test_image_watermark_and_repeat(tmp_path: Path) -> None:
     pdf_path = _make_pdf(tmp_path / "img_target.pdf", rotate=90)
     png_path = _make_png(tmp_path / "logo.png")
-    ws = create_workspace("wmtest00000000000000000000000004")
+    ws = create_workspace(uuid4().hex)
     try:
         out = watermark_pdf(
             [pdf_path, png_path],
@@ -133,8 +134,8 @@ def test_image_watermark_and_repeat(tmp_path: Path) -> None:
             },
             ws,
         )
-        assert out.path.exists()
-        doc = fitz.open(str(out.path))
+        assert out.primary.path.exists()
+        doc = fitz.open(str(out.primary.path))
         assert len(doc) == 1
         assert len(doc[0].get_images()) >= 1
         doc.close()

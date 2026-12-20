@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import PdfEditor from "@/components/PdfEditor";
+import PdfEditor from "@/components/editor/FullEditor";
 
 export const dynamic = "force-dynamic";
 

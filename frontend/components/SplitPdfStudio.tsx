@@ -144,7 +144,7 @@ export function SplitPdfStudio() {
       // Lazy render thumbnails with pdfjs-dist
       setLoadingThumbs(true);
       const pdfjs = await import("pdfjs-dist");
-      pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+      pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
       const loadingTask = pdfjs.getDocument({ data: bytes.slice() });
       const pdf = await loadingTask.promise;
 
@@ -774,7 +774,17 @@ export function SplitPdfStudio() {
         </div>
       )}
 
-      <OpenInEditorCard file={pdfFile} />
+      {pdfFile && pdfBytes && (
+        <OpenInEditorCard file={pdfFile} disabled={busy || !plannedOutputs.length}
+          prepare={async () => {
+            const source = await PDFDocument.load(pdfBytes);
+            const output = await PDFDocument.create();
+            const pages = plannedOutputs.flatMap(part => part.pages);
+            for (const item of await output.copyPages(source, pages.map(n => n - 1))) output.addPage(item);
+            return new File([new Uint8Array(await output.save())], `${prefix}-split.pdf`, { type: "application/pdf" });
+          }}
+        />
+      )}
 
       {/* Large Page Preview Modal */}
       {previewPage !== null && (

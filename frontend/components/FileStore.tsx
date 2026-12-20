@@ -11,6 +11,8 @@ import {
 } from "react";
 
 type FileStore = {
+  editorFile: File | null;
+  setEditorFile: (file: File | null) => void;
   files: File[];
   addFiles: (incoming: File[]) => void;
   setFiles: Dispatch<SetStateAction<File[]>>;
@@ -21,15 +23,17 @@ const FileStoreContext = createContext<FileStore | null>(null);
 
 export function FileStoreProvider({ children }: { children: ReactNode }) {
   const [files, setFiles] = useState<File[]>([]);
+  const [editorFile, setEditorFile] = useState<File | null>(null);
 
   const value = useMemo<FileStore>(
     () => ({
       files,
+      editorFile, setEditorFile,
       addFiles: (incoming: File[]) => setFiles((current) => [...current, ...incoming]),
       setFiles,
       clear: () => setFiles([]),
     }),
-    [files],
+    [files, editorFile],
   );
 
   return <FileStoreContext.Provider value={value}>{children}</FileStoreContext.Provider>;

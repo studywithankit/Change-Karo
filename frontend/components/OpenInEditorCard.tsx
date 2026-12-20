@@ -1,19 +1,27 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 import { useFileStore } from "@/components/FileStore";
 
-export function OpenInEditorCard({ file }: { file: File | null }) {
+export function OpenInEditorCard({ file, prepare, disabled }: { file: File | null; prepare?: () => Promise<File>; disabled?: boolean }) {
   const router = useRouter();
-  const { setFiles } = useFileStore();
+  const { setEditorFile } = useFileStore();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
 
-  const handleOpen = () => {
-    if (file) {
-      setFiles([file]);
+  const handleOpen = async () => {
+    setPending(true);
+    setError(false);
+    try {
+      setEditorFile(prepare ? await prepare() : file);
+      router.push("/pdf-editor");
+    } catch {
+      setError(true);
+      setPending(false);
     }
-    router.push("/pdf-editor");
   };
 
   return (
@@ -27,12 +35,13 @@ export function OpenInEditorCard({ file }: { file: File | null }) {
           Continue working on your document in ChangeKaro Full PDF Editor. Access advanced editing, annotations, page management, and more in one workspace.
         </p>
       </div>
-      <button
+      {error && <p role="alert">Could not prepare the PDF. Check your selection and retry.</p>}
+      <button disabled={pending || disabled}
         type="button"
         onClick={handleOpen}
         className="mt-3 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 sm:mt-0"
       >
-        Open in Full PDF Editor <ArrowRight className="h-3.5 w-3.5" />
+        {pending ? "Preparing PDF…" : "Open in Full PDF Editor"} <ArrowRight className="h-3.5 w-3.5" />
       </button>
     </div>
   );
