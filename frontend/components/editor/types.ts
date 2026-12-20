@@ -28,6 +28,13 @@ export type EditorOp = {
   stroke?: number;
   fontSize?: number;
   fontFamily?: string;
+  fontId?: string;
+  underline?: boolean;
+  strike?: boolean;
+  background?: string;
+  align?: "left" | "center" | "right";
+  lineHeight?: number;
+  letterSpacing?: number;
   bold?: boolean;
   italic?: boolean;
   rotation?: number;

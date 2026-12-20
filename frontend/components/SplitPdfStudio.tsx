@@ -385,20 +385,20 @@ export function SplitPdfStudio() {
       {/* Header */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link href="/tools" className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-rose-600">
+          <Link href="/tools" className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-[color:var(--editor-muted)] hover:text-[color:var(--editor-accent-text)]">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to PDF Tools
           </Link>
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--editor-active)] text-[color:var(--editor-accent-text)]">
               <Scissors className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Split PDF</h1>
-              <p className="text-sm text-slate-600">Separate PDF pages into multiple files in seconds.</p>
+              <h1 className="text-2xl font-bold text-[color:var(--editor-text)] sm:text-3xl">Split PDF</h1>
+              <p className="text-sm text-[color:var(--editor-muted)]">Separate PDF pages into multiple files in seconds.</p>
             </div>
           </div>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1 text-xs font-medium text-emerald-800 dark:text-emerald-300">
           <ShieldCheck className="h-3.5 w-3.5" /> Your files are processed securely.
         </div>
       </div>
@@ -408,35 +408,35 @@ export function SplitPdfStudio() {
         <div
           {...dropzone.getRootProps()}
           className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-12 text-center transition ${
-            dropzone.isDragActive ? "border-rose-500 bg-rose-50" : "border-slate-300 bg-white hover:border-rose-400"
+            dropzone.isDragActive ? "border-rose-500 bg-[var(--editor-active)]" : "border-[color:var(--editor-border)] bg-[var(--editor-panel)] hover:border-rose-400"
           }`}
         >
           <input {...dropzone.getInputProps()} />
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--editor-active)] text-[color:var(--editor-accent-text)]">
             <FileUp className="h-8 w-8" />
           </div>
-          <h2 className="text-xl font-semibold text-slate-900">Select PDF files</h2>
-          <p className="mt-1 text-sm text-slate-500">Or drop your PDF here</p>
+          <h2 className="text-xl font-semibold text-[color:var(--editor-text)]">Select PDF files</h2>
+          <p className="mt-1 text-sm text-[color:var(--editor-muted)]">Or drop your PDF here</p>
           <button
             type="button"
-            className="mt-5 rounded-xl bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-rose-700"
+            className="mt-5 rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
           >
             Select PDF file
           </button>
-          <p className="mt-3 text-xs text-slate-400">Supported format: PDF • Max size: 512 MB</p>
-          {error && <p className="mt-4 rounded-xl bg-rose-50 px-4 py-2 text-xs font-medium text-rose-700">{error}</p>}
+          <p className="mt-3 text-xs text-[color:var(--editor-muted)]">Supported format: PDF • Max size: 512 MB</p>
+          {error && <p className="mt-4 rounded-xl bg-[var(--editor-active)] px-4 py-2 text-xs font-medium text-[color:var(--editor-accent-text)]">{error}</p>}
         </div>
       )}
 
       {/* Results Screen */}
       {pdfFile && results && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+        <div className="rounded-2xl border border-[color:var(--editor-border)] bg-[var(--editor-panel)] p-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[color:var(--editor-border)] pb-5">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-8 w-8 text-emerald-600" />
               <div>
-                <h2 className="text-xl font-bold text-slate-900">Your PDF has been split successfully!</h2>
-                <p className="text-sm text-slate-600">
+                <h2 className="text-xl font-bold text-[color:var(--editor-text)]">Your PDF has been split successfully!</h2>
+                <p className="text-sm text-[color:var(--editor-muted)]">
                   {pdfFile.name} ({totalPages} pages) → {results.length} output file(s)
                 </p>
               </div>
@@ -447,12 +447,12 @@ export function SplitPdfStudio() {
                   <a
                     href={zipUrl}
                     download={`${prefix}-split.zip`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700"
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
                   >
                     <FileArchive className="h-4 w-4" /> Download All (ZIP)
                   </a>
                 ) : zipBusy ? (
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-600">
+                  <span className="inline-flex items-center gap-2 rounded-xl bg-[var(--editor-surface)] px-4 py-2.5 text-sm font-medium text-[color:var(--editor-muted)]">
                     <Loader2 className="h-4 w-4 animate-spin" /> Preparing ZIP...
                   </span>
                 ) : null
@@ -460,7 +460,7 @@ export function SplitPdfStudio() {
               <button
                 type="button"
                 onClick={resetWorkspace}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--editor-border)] px-4 py-2.5 text-sm font-medium text-[color:var(--editor-text)] hover:bg-[var(--editor-surface)]"
               >
                 <RefreshCw className="h-4 w-4" /> Split another PDF
               </button>
@@ -469,12 +469,12 @@ export function SplitPdfStudio() {
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((res, idx) => (
-              <div key={idx} className="flex items-center justify-between rounded-xl border border-slate-200 p-3.5">
+              <div key={idx} className="flex items-center justify-between rounded-xl border border-[color:var(--editor-border)] p-3.5">
                 <div className="flex min-w-0 items-center gap-3">
-                  <FileText className="h-5 w-5 shrink-0 text-rose-600" />
+                  <FileText className="h-5 w-5 shrink-0 text-[color:var(--editor-accent-text)]" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-800">{res.filename}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="truncate text-sm font-semibold text-[color:var(--editor-text)]">{res.filename}</p>
+                    <p className="text-xs text-[color:var(--editor-muted)]">
                       {res.label} • {formatBytes(res.size)}
                     </p>
                   </div>
@@ -482,7 +482,7 @@ export function SplitPdfStudio() {
                 <a
                   href={res.url}
                   download={res.filename}
-                  className="ml-2 shrink-0 rounded-lg bg-slate-100 p-2 text-slate-700 hover:bg-rose-50 hover:text-rose-600"
+                  className="ml-2 shrink-0 rounded-lg bg-[var(--editor-surface)] p-2 text-[color:var(--editor-text)] hover:bg-[var(--editor-active)] hover:text-[color:var(--editor-accent-text)]"
                   title={`Download ${res.filename}`}
                 >
                   <Download className="h-4 w-4" />
@@ -495,20 +495,20 @@ export function SplitPdfStudio() {
 
       {/* Main Two-Column Workspace */}
       {pdfFile && !results && (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid min-w-0 gap-6 lg:grid-cols-12 [&>*]:min-w-0">
           {/* LEFT: PDF Info + Thumbnails */}
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="space-y-4 rounded-2xl border border-[color:var(--editor-border)] bg-[var(--editor-panel)] p-4 shadow-sm lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--editor-border)] pb-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-900">{pdfFile.name}</p>
-                <p className="text-xs text-slate-500">
+                <p className="truncate text-sm font-semibold text-[color:var(--editor-text)]">{pdfFile.name}</p>
+                <p className="text-xs text-[color:var(--editor-muted)]">
                   Pages: {totalPages} • Size: {formatBytes(pdfFile.size)}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={resetWorkspace}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--editor-border)] px-2.5 py-1 text-xs font-medium text-[color:var(--editor-muted)] hover:bg-[var(--editor-surface)]"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Remove
               </button>
@@ -516,11 +516,11 @@ export function SplitPdfStudio() {
 
             {/* Selection Toolbar */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <button type="button" onClick={() => { setSelectedPages(Array.from({ length: totalPages }, (_, i) => i + 1)); setMode("extract"); }} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Select All</button>
-              <button type="button" onClick={() => setSelectedPages([])} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Deselect</button>
-              <button type="button" onClick={() => { setSelectedPages((prev) => Array.from({ length: totalPages }, (_, i) => i + 1).filter((p) => !prev.includes(p))); setMode("extract"); }} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Invert</button>
-              <button type="button" onClick={() => { setSelectedPages(Array.from({ length: totalPages }, (_, i) => i + 1).filter((p) => p % 2 === 1)); setMode("extract"); }} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Odd</button>
-              <button type="button" onClick={() => { setSelectedPages(Array.from({ length: totalPages }, (_, i) => i + 1).filter((p) => p % 2 === 0)); setMode("extract"); }} className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Even</button>
+              <button type="button" onClick={() => { setSelectedPages(Array.from({ length: totalPages }, (_, i) => i + 1)); setMode("extract"); }} className="rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-xs font-medium text-[color:var(--editor-text)] hover:bg-[var(--editor-surface)]">Select All</button>
+              <button type="button" onClick={() => setSelectedPages([])} className="rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-xs font-medium text-[color:var(--editor-text)] hover:bg-[var(--editor-surface)]">Deselect</button>
+              <button type="button" onClick={() => { setSelectedPages((prev) => Array.from({ length: totalPages }, (_, i) => i + 1).filter((p) => !prev.includes(p))); setMode("extract"); }} className="rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-xs font-medium text-[color:var(--editor-text)] hover:bg-[var(--editor-surface)]">Invert</button>
+              <button type="button" onClick={() => { setSelectedPages(Array.from({ length: totalPages }, (_, i) => i + 1).filter((p) => p % 2 === 1)); setMode("extract"); }} className="rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-xs font-medium text-[color:var(--editor-text)] hover:bg-[var(--editor-surface)]">Odd</button>
+              <button type="button" onClick={() => { setSelectedPages(Array.from({ length: totalPages }, (_, i) => i + 1).filter((p) => p % 2 === 0)); setMode("extract"); }} className="rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-xs font-medium text-[color:var(--editor-text)] hover:bg-[var(--editor-surface)]">Even</button>
               <input
                 type="number"
                 min={1}
@@ -534,7 +534,7 @@ export function SplitPdfStudio() {
                   }
                 }}
                 placeholder="Go to page..."
-                className="ml-auto w-28 rounded-lg border border-slate-200 px-2 py-1 text-xs"
+                className="ml-auto w-28 rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-xs"
               />
             </div>
 
@@ -547,27 +547,27 @@ export function SplitPdfStudio() {
                     key={pageNum}
                     onClick={(e) => handleThumbClick(pageNum, e)}
                     className={`group relative cursor-pointer rounded-xl border-2 p-1.5 transition ${
-                      isSelected ? "border-rose-600 bg-rose-50/40" : "border-slate-200 hover:border-slate-300"
+                      isSelected ? "border-rose-600 bg-[var(--editor-active)]" : "border-[color:var(--editor-border)] hover:border-[color:var(--editor-border)]"
                     }`}
                   >
-                    <div className="aspect-[3/4] overflow-hidden rounded-lg bg-slate-100">
+                    <div className="aspect-[3/4] overflow-hidden rounded-lg bg-[var(--editor-surface)]">
                       {thumbnails[pageNum] ? (
                         <img src={thumbnails[pageNum]} alt={`Page ${pageNum}`} className="h-full w-full object-contain" />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                        <div className="flex h-full items-center justify-center text-xs text-[color:var(--editor-muted)]">
                           {loadingThumbs ? "..." : `P.${pageNum}`}
                         </div>
                       )}
                     </div>
                     <div className="mt-1 flex items-center justify-between px-1">
-                      <span className="text-xs font-medium text-slate-700">{pageNum}</span>
+                      <span className="text-xs font-medium text-[color:var(--editor-text)]">{pageNum}</span>
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setPreviewPage(pageNum);
                         }}
-                        className="text-[11px] text-slate-400 hover:text-rose-600"
+                        className="text-[11px] text-[color:var(--editor-muted)] hover:text-[color:var(--editor-accent-text)]"
                       >
                         Zoom
                       </button>
@@ -579,7 +579,7 @@ export function SplitPdfStudio() {
           </div>
 
           {/* RIGHT: Modes + Output Preview + Split Button */}
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5">
+          <div className="space-y-4 rounded-2xl border border-[color:var(--editor-border)] bg-[var(--editor-panel)] p-5 shadow-sm lg:col-span-5">
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
@@ -595,8 +595,8 @@ export function SplitPdfStudio() {
                   onClick={() => setMode(tab.id)}
                   className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                     mode === tab.id
-                      ? "border-rose-600 bg-rose-50 text-rose-700"
-                      : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                      ? "border-rose-600 bg-[var(--editor-active)] text-[color:var(--editor-accent-text)]"
+                      : "border-[color:var(--editor-border)] text-[color:var(--editor-muted)] hover:bg-[var(--editor-surface)]"
                   }`}
                 >
                   {tab.label}
@@ -609,7 +609,7 @@ export function SplitPdfStudio() {
               <div className="space-y-2.5">
                 {ranges.map((r, idx) => (
                   <div key={r.id} className="flex items-center gap-2">
-                    <span className="w-14 text-xs font-medium text-slate-500">Range {idx + 1}</span>
+                    <span className="w-14 text-xs font-medium text-[color:var(--editor-muted)]">Range {idx + 1}</span>
                     <input
                       type="number"
                       min={1}
@@ -620,9 +620,9 @@ export function SplitPdfStudio() {
                           prev.map((item) => (item.id === r.id ? { ...item, start: Number(e.target.value) || 1 } : item))
                         )
                       }
-                      className="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm"
+                      className="min-w-0 w-20 rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-sm"
                     />
-                    <span className="text-xs text-slate-400">to</span>
+                    <span className="text-xs text-[color:var(--editor-muted)]">to</span>
                     <input
                       type="number"
                       min={1}
@@ -633,13 +633,13 @@ export function SplitPdfStudio() {
                           prev.map((item) => (item.id === r.id ? { ...item, end: Number(e.target.value) || 1 } : item))
                         )
                       }
-                      className="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm"
+                      className="min-w-0 w-20 rounded-lg border border-[color:var(--editor-border)] px-2 py-1 text-sm"
                     />
                     {ranges.length > 1 && (
                       <button
                         type="button"
                         onClick={() => setRanges((prev) => prev.filter((item) => item.id !== r.id))}
-                        className="ml-auto text-slate-400 hover:text-rose-600"
+                        className="ml-auto text-[color:var(--editor-muted)] hover:text-[color:var(--editor-accent-text)]"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -654,7 +654,7 @@ export function SplitPdfStudio() {
                       { id: `r${Date.now()}`, start: 1, end: totalPages },
                     ])
                   }
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--editor-border)] px-3 py-1.5 text-xs font-medium text-[color:var(--editor-text)] hover:bg-[var(--editor-surface)]"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Range
                 </button>
@@ -667,7 +667,7 @@ export function SplitPdfStudio() {
             {/* Mode 2: Extract Selected Pages */}
             {mode === "extract" && (
               <div className="space-y-2.5">
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-[color:var(--editor-muted)]">
                   Click thumbnails on the left (Shift+Click for range) or enter pages below:
                 </p>
                 <input
@@ -675,9 +675,9 @@ export function SplitPdfStudio() {
                   value={manualExtract}
                   onChange={(e) => setManualExtract(e.target.value)}
                   placeholder="e.g. 1, 3, 5, 8-12"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[color:var(--editor-border)] px-3 py-2 text-sm"
                 />
-                <label className="flex items-center gap-2 text-xs text-slate-600">
+                <label className="flex items-center gap-2 text-xs text-[color:var(--editor-muted)]">
                   <input
                     type="checkbox"
                     checked={sortExtracted}
@@ -691,7 +691,7 @@ export function SplitPdfStudio() {
 
             {/* Mode 3: Split Every Page */}
             {mode === "individual" && (
-              <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
+              <div className="rounded-xl bg-[var(--editor-surface)] p-3 text-xs text-[color:var(--editor-muted)]">
                 Creates <strong>{totalPages}</strong> separate PDF files (one per page).
                 {totalPages > 50 && (
                   <p className="mt-1 text-amber-700">Large document: generating many files may take a moment.</p>
@@ -702,70 +702,70 @@ export function SplitPdfStudio() {
             {/* Mode 4: Split by Intervals */}
             {mode === "interval" && (
               <div className="flex items-center gap-3">
-                <span className="text-sm text-slate-700">Split every</span>
+                <span className="text-sm text-[color:var(--editor-text)]">Split every</span>
                 <input
                   type="number"
                   min={1}
                   max={totalPages}
                   value={interval}
                   onChange={(e) => setIntervalVal(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-20 rounded-xl border border-slate-300 px-3 py-1.5 text-sm"
+                  className="w-20 rounded-xl border border-[color:var(--editor-border)] px-3 py-1.5 text-sm"
                 />
-                <span className="text-sm text-slate-700">pages</span>
+                <span className="text-sm text-[color:var(--editor-text)]">pages</span>
               </div>
             )}
 
             {/* Live Output Preview */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="rounded-xl border border-[color:var(--editor-border)] bg-[var(--editor-surface)] p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Output Preview</span>
-                <span className="text-xs font-medium text-slate-700">{plannedOutputs.length} file(s)</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-[color:var(--editor-muted)]">Output Preview</span>
+                <span className="text-xs font-medium text-[color:var(--editor-text)]">{plannedOutputs.length} file(s)</span>
               </div>
-              <div className="max-h-36 space-y-1 overflow-y-auto text-xs text-slate-600">
+              <div className="max-h-36 space-y-1 overflow-y-auto text-xs text-[color:var(--editor-muted)]">
                 {plannedOutputs.slice(0, 12).map((o) => (
                   <div key={o.index} className="flex justify-between">
-                    <span className="truncate font-medium text-slate-800">{o.filename}</span>
-                    <span className="ml-2 shrink-0 text-slate-500">{o.label}</span>
+                    <span className="truncate font-medium text-[color:var(--editor-text)]">{o.filename}</span>
+                    <span className="ml-2 shrink-0 text-[color:var(--editor-muted)]">{o.label}</span>
                   </div>
                 ))}
                 {plannedOutputs.length > 12 && (
-                  <p className="text-slate-400">...and {plannedOutputs.length - 12} more file(s)</p>
+                  <p className="text-[color:var(--editor-muted)]">...and {plannedOutputs.length - 12} more file(s)</p>
                 )}
               </div>
             </div>
 
             {/* Advanced Settings */}
-            <div className="rounded-xl border border-slate-200 p-3">
+            <div className="rounded-xl border border-[color:var(--editor-border)] p-3">
               <button
                 type="button"
                 onClick={() => setShowAdvanced(!showAdvanced)}
-                className="flex w-full items-center justify-between text-xs font-semibold text-slate-700"
+                className="flex w-full items-center justify-between text-xs font-semibold text-[color:var(--editor-text)]"
               >
                 <span>Advanced Settings</span>
                 {showAdvanced ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </button>
               {showAdvanced && (
                 <div className="mt-2.5 space-y-2">
-                  <label className="block text-xs text-slate-600">
+                  <label className="block text-xs text-[color:var(--editor-muted)]">
                     Output filename prefix
                     <input
                       type="text"
                       value={prefix}
                       onChange={(e) => setPrefix(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[color:var(--editor-border)] px-2.5 py-1.5 text-sm"
                     />
                   </label>
                 </div>
               )}
             </div>
 
-            {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">{error}</p>}
+            {error && <p className="rounded-xl bg-[var(--editor-active)] px-3 py-2 text-xs font-medium text-[color:var(--editor-accent-text)]">{error}</p>}
 
             <button
               type="button"
               disabled={busy}
               onClick={handleSplit}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-3 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Scissors className="h-4 w-4" />}
               {busy ? stage || "Splitting..." : "Split PDF"}
@@ -793,22 +793,22 @@ export function SplitPdfStudio() {
           onClick={() => setPreviewPage(null)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-white p-4 shadow-xl"
+            className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-[var(--editor-panel)] p-4 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-semibold text-slate-800">
+              <span className="text-sm font-semibold text-[color:var(--editor-text)]">
                 Page {previewPage} of {totalPages}
               </span>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setPreviewZoom((z) => Math.max(0.5, z - 0.25))} className="rounded-lg border p-1.5"><ZoomOut className="h-4 w-4" /></button>
-                <button type="button" onClick={() => setPreviewZoom((z) => Math.min(2, z + 0.25))} className="rounded-lg border p-1.5"><ZoomIn className="h-4 w-4" /></button>
-                <button type="button" disabled={previewPage <= 1} onClick={() => setPreviewPage((p) => (p ? p - 1 : 1))} className="rounded-lg border p-1.5 disabled:opacity-40"><ChevronLeft className="h-4 w-4" /></button>
-                <button type="button" disabled={previewPage >= totalPages} onClick={() => setPreviewPage((p) => (p ? p + 1 : 1))} className="rounded-lg border p-1.5 disabled:opacity-40"><ChevronRight className="h-4 w-4" /></button>
-                <button type="button" onClick={() => setPreviewPage(null)} className="rounded-lg border p-1.5"><X className="h-4 w-4" /></button>
+                <button type="button" aria-label="Zoom out" onClick={() => setPreviewZoom((z) => Math.max(0.5, z - 0.25))} className="rounded-lg border border-[color:var(--editor-border)] p-1.5"><ZoomOut className="h-4 w-4" /></button>
+                <button type="button" aria-label="Zoom in" onClick={() => setPreviewZoom((z) => Math.min(2, z + 0.25))} className="rounded-lg border border-[color:var(--editor-border)] p-1.5"><ZoomIn className="h-4 w-4" /></button>
+                <button type="button" disabled={previewPage <= 1} aria-label="Previous page" onClick={() => setPreviewPage((p) => (p ? p - 1 : 1))} className="rounded-lg border border-[color:var(--editor-border)] p-1.5 disabled:opacity-40"><ChevronLeft className="h-4 w-4" /></button>
+                <button type="button" disabled={previewPage >= totalPages} aria-label="Next page" onClick={() => setPreviewPage((p) => (p ? p + 1 : 1))} className="rounded-lg border border-[color:var(--editor-border)] p-1.5 disabled:opacity-40"><ChevronRight className="h-4 w-4" /></button>
+                <button type="button" aria-label="Close preview" onClick={() => setPreviewPage(null)} className="rounded-lg border border-[color:var(--editor-border)] p-1.5"><X className="h-4 w-4" /></button>
               </div>
             </div>
-            <div className="flex flex-1 items-center justify-center overflow-auto bg-slate-100 p-4">
+            <div className="flex flex-1 items-center justify-center overflow-auto bg-[var(--editor-surface)] p-4">
               {thumbnails[previewPage] ? (
                 <img
                   src={thumbnails[previewPage]}
@@ -817,7 +817,7 @@ export function SplitPdfStudio() {
                   className="max-h-[70vh] object-contain transition-transform"
                 />
               ) : (
-                <span className="text-sm text-slate-500">Preview not rendered yet.</span>
+                <span className="text-sm text-[color:var(--editor-muted)]">Preview not rendered yet.</span>
               )}
             </div>
           </div>

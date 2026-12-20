@@ -91,6 +91,8 @@ def crop(input_paths: list[Path], options: dict, workspace: Workspace) -> Output
 
 
 def watermark_text(input_paths: list[Path], options: dict, workspace: Workspace) -> Output:
+    if any(key in options for key in ("fontId", "fontFamily", "font_family", "bold", "italic")):
+        raise ValueError("Font unavailable. Formatted text requires PyMuPDF and HarfBuzz.")
     writer = PdfWriter(clone_from=str(input_paths[0]))
     text = str(options.get("text", "CONFIDENTIAL"))
     size = int(options.get("font_size", 48))
@@ -141,6 +143,8 @@ def annotations(input_paths: list[Path], options: dict, workspace: Workspace) ->
         x2, y2 = float(operation.get("x2", x + 100)), float(operation.get("y2", y + 40))
 
         if kind in {"text", "textbox", "note"}:
+            if any(key in operation for key in ("fontId", "fontFamily", "fontWeight", "bold", "italic", "lineHeight", "letterSpacing", "align", "background", "underline", "strike", "rotation", "opacity", "lines")):
+                raise ValueError("Font unavailable. Formatted text requires PyMuPDF and HarfBuzz.")
             annotation = FreeText(
                 text=str(operation.get("text", "")),
                 rect=(x, y, x2, y2),
@@ -189,6 +193,8 @@ def forms(input_paths: list[Path], options: dict, workspace: Workspace) -> Outpu
 
 
 def signature(input_paths: list[Path], options: dict, workspace: Workspace) -> Output:
+    if any(key in options for key in ("fontId", "fontFamily", "font_family", "bold", "italic")):
+        raise ValueError("Font unavailable. Formatted text requires PyMuPDF and HarfBuzz.")
     writer = PdfWriter(clone_from=str(input_paths[0]))
     page_number = int(options.get("page", len(writer.pages))) - 1
     if page_number < 0 or page_number >= len(writer.pages):

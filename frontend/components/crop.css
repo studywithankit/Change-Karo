@@ -1,56 +1,58 @@
-.ck{color:#17243b;background:white;font:14px/1.45 Inter,system-ui,sans-serif;color-scheme:light}
-.ck button,.ck select,.ck input:not([type=checkbox]){border:1px solid #d5dce7;border-radius:9px;padding:8px 11px;background:white;color:#20304b;min-width:0}
-.ck button:hover,.ck button[aria-current=true]{background:#eff6ff;border-color:#2563eb}
+.ck{color:var(--editor-text);background:var(--editor-panel);font:14px/1.45 Inter,system-ui,sans-serif}
+.ck button,.ck select,.ck input:not([type=checkbox]){border:1px solid var(--editor-border);border-radius:9px;padding:8px 11px;background:var(--editor-panel);color:var(--editor-text);min-width:0}
+.ck button:hover,.ck button[aria-current=true]{background:var(--editor-active);border-color:var(--editor-accent)}
 .ck button:disabled{opacity:.45}
-.ck .primary,.ck .drop strong{background:#1854de;color:white;border-color:#1854de}
-.ck .primary:hover{background:#103da3}
+.ck .primary,.ck .drop strong{background:var(--editor-accent);color:white;border-color:var(--editor-accent)}
+.ck .primary:hover{background:#C92D3A}
 .ck.landing{padding:6vw;max-width:980px;margin:auto;text-align:center;border-radius:24px}
 .ck h1{font-size:clamp(28px,5vw,48px);font-weight:800;letter-spacing:-.04em}
 .ck h2{font-size:20px;font-weight:750}
 .ck h3{font-weight:700;margin-top:10px}
-.ck .drop{display:grid;justify-items:center;gap:15px;padding:60px 10px;background:#f2f7ff;border:2px dashed #a6bfe8;margin:30px 0;border-radius:20px;cursor:pointer}
+.ck .drop{display:grid;justify-items:center;gap:15px;padding:60px 10px;background:var(--editor-background);border:2px dashed var(--editor-border);margin:30px 0;border-radius:20px;cursor:pointer}
 .ck .drop strong{padding:14px 25px;border-radius:12px;font-size:18px}
 .ck .drop input{max-width:100%}
-.ck details{padding:16px;text-align:left;border-bottom:1px solid #ddd;margin-bottom:14px}
-.ck a{color:#1854de}
+.ck details{padding:16px;text-align:left;border-bottom:1px solid var(--editor-border);margin-bottom:14px}
+.ck a{color:var(--editor-accent-text)}
 .ck.studio{position:fixed;inset:0;z-index:9999;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;user-select:none}
-.ck header,.ck nav,.ck footer,.ck .choices{display:flex;gap:8px;align-items:center;padding:9px 16px;border-bottom:1px solid #dce2eb;white-space:nowrap;overflow:auto}
+.ck header,.ck nav,.ck footer,.ck .choices{display:flex;gap:8px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--editor-border);white-space:nowrap;overflow:auto}
 .ck .filename{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .ck footer{justify-content:center;white-space:normal;font-size:12px;max-height:95px}
 .ck .body{display:grid;grid-template-columns:134px minmax(0,1fr) 292px;min-height:0;grid-template-rows:minmax(0,1fr)}
 .ck aside{overflow:auto;padding:16px}
 .ck .pages button{display:block;width:100%;margin-bottom:12px;font-size:12px}
-.ck .stage{background:#e3e9f2;overflow:auto;padding:22px;overscroll-behavior:contain}
+.ck .stage{background:var(--editor-workspace);overflow:auto;padding:22px;overscroll-behavior:contain}
 .ck .paper{position:relative;margin:auto;background:white;box-shadow:0 4px 15px #142b4826;overflow:hidden}
 .ck .paper>div:first-child{pointer-events:none;position:absolute;inset:0}
-.ck .selection{position:absolute;cursor:move;border:2px solid #145aff;box-shadow:0 0 0 10000px #10234180}
-.ck .gridlines{background-image:linear-gradient(90deg,#2777f766 1px,transparent 1px),linear-gradient(#2777f766 1px,transparent 1px);background-size:33.333% 33.333%}
+.ck .selection{position:absolute;cursor:move;border:2px solid var(--editor-accent);box-shadow:0 0 0 10000px #10234180}
+.ck .gridlines{background-image:linear-gradient(90deg,#e6394677 1px,transparent 1px),linear-gradient(#e6394677 1px,transparent 1px);background-size:33.333% 33.333%}
 .ck .selection i{position:absolute;width:32px;height:32px;transform:translate(-50%,-50%);display:grid;place-items:center}
-.ck .selection i:before{content:"";width:14px;height:14px;background:white;border:2px solid #135aff;border-radius:4px}
-.ck .options{display:flex;flex-direction:column;gap:10px;background:white}
+.ck .selection i:before{content:"";width:14px;height:14px;background:var(--editor-panel);border:2px solid var(--editor-accent);border-radius:4px}
+.ck .options{display:flex;flex-direction:column;gap:10px;background:var(--editor-panel)}
 .ck .options>*{flex-shrink:0}
 .ck .choices{padding:0;flex-wrap:wrap;border:none}
 .ck .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ck .options input:not([type=checkbox]){width:100%}
-.ck small,.ck .options p{font-size:12px;color:#536582}
+.ck small,.ck .options p{font-size:12px;color:var(--editor-muted)}
 .ck .compare{display:flex;margin:auto;gap:18px}
 .ck .compare>div{flex:1;min-width:0}
-.ck .busy{position:absolute;inset:0;background:#14233bdd;color:white;display:grid;place-content:center;text-align:center;gap:16px;z-index:4}
+.ck .busy{position:absolute;inset:0;background:color-mix(in srgb,var(--editor-panel) 94%,transparent);color:var(--editor-text);display:grid;place-content:center;text-align:center;gap:16px;z-index:4}
 .ck .mobile{display:none}
 @media(max-width:850px){
-.ck .body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 88px}
+.ck .body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 88px}
 .ck .stage{grid-row:1}
 .ck .pages{display:flex;padding:5px;gap:8px}
 .ck .pages button{flex:0 0 62px;margin:0;padding:3px}
 .ck .pages button div{height:50px}
 .ck .options{display:none}
-.ck .options.shown{display:flex;position:absolute;bottom:0;width:100%;max-height:72dvh;border-radius:22px 22px 0 0;box-shadow:0 -12px 50px #17243b44;z-index:3;padding-bottom:35px}
+.ck .options.shown{display:flex;position:absolute;bottom:0;width:100%;max-height:72dvh;border-radius:22px 22px 0 0;box-shadow:0 -12px 50px var(--editor-text)44;z-index:3;padding-bottom:35px}
 .ck .mobile{display:block}
 .ck header,.ck nav,.ck footer{padding:5px;gap:4px}
 .ck header strong,.ck .filename{display:none}
-.ck header{justify-content:space-between}
+.ck header{justify-content:space-between;flex-wrap:wrap}
 .ck button,.ck select{min-height:44px;padding:7px;font-size:13px}
 .ck .selection i{width:44px;height:44px}
 .ck .selection i:before{width:20px;height:20px}
 .ck footer span{font-size:10px;flex:1}
 }
+
+.ck.studio :is(header,nav) > :is(button,select) {flex-shrink:0}

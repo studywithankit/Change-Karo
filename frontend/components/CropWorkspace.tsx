@@ -4,6 +4,7 @@ import type {PDFDocumentProxy} from "pdfjs-dist"
 import {useRouter} from "next/navigation"
 import {useFileStore} from "./FileStore"
 import {clamp,detect,full,pdfBox,selectPages,valid,type Rect} from "./geometry"
+import ThemeToggle from "./ThemeToggle"
 import "./crop.css"
 
 type Doc=PDFDocumentProxy
@@ -187,7 +188,7 @@ export default function CropWorkspace(){
  <strong>{busy||"Choose a PDF"}</strong> or drop one here · up to {process.env.NEXT_PUBLIC_MAX_UPLOAD_MB||512} MB
  <input type="file" accept="application/pdf" disabled={!!busy} onChange={e=>open(e.target.files?.[0])}/></label>
  <p role="alert">{msg}</p>
- <h2>How to crop a PDF</h2><p>Choose your document, drag the blue handles, then preview and download. Use Auto-trim for white margins or copy a selection across pages.</p>
+ <h2>How to crop a PDF</h2><p>Choose your document, drag the red handles, then preview and download. Use Auto-trim for white margins or copy a selection across pages.</p>
  <details><summary>Does cropping delete hidden content?</summary>No. Cropping changes the visible area. Use secure redaction for confidential information.</details>
  <details><summary>Can I crop different pages differently?</summary>Yes. Each page keeps its own selection. Use a range for shared margins.</details>
  <a href="/pdf-editor">Open Full PDF Editor</a> · <a href="/split-pdf">Split PDF</a> · <a href="/merge-pdf">Merge PDF</a></section>
@@ -198,7 +199,7 @@ export default function CropWorkspace(){
  const handles=["nw","n","ne","e","se","s","sw","w"]
  return <section className="ck studio">
  <header><button onClick={()=>{if(!pos||confirm("Close and discard these crops?")){setDoc(undefined);setPanel(false)}}}>Close</button>
- <strong>Crop PDF</strong><span className="filename">{src?.name}</span>
+ <ThemeToggle/><strong>Crop PDF</strong><span className="filename">{src?.name}</span>
  <button onClick={()=>output(true)}>Full editor</button><button className="primary" onClick={()=>output(false)}>Download PDF</button></header>
  <nav><button disabled={!pos} onClick={()=>setPos(pos-1)}>Undo</button><button disabled={pos===history.length-1} onClick={()=>setPos(pos+1)}>Redo</button>
  <button onClick={()=>{setHand(false);setDraw(!draw)}}>{draw?"Draw ✓":"Draw"}</button><button onClick={()=>{setDraw(false);setHand(!hand)}}>{hand?"Pan ✓":"Pan"}</button>

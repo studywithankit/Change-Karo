@@ -9,3 +9,5 @@ storage/processing/*
 storage/outputs/*
 storage/temp/*
 !storage/**/.gitkeep
+.tools
+backend/.deps

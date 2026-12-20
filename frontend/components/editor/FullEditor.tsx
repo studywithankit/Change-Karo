@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import {
   CheckCircle2,
@@ -19,21 +19,19 @@ import {
   Languages,
   Loader2,
   Minus,
-  Moon,
+  Copy,
   MousePointer2,
   PanelLeftClose,
   PanelLeftOpen,
   Pencil,
-  Plus,
   Printer,
   Redo2,
   RotateCcw,
   RotateCw,
-  Search,
   SlidersHorizontal,
   Square,
   StickyNote,
-  Sun,
+  X,
   Trash2,
   Type,
   Undo2,
@@ -42,10 +40,13 @@ import {
   MoreHorizontal,
   ArrowUpRight,
 } from "lucide-react";
+import { defaults, canStyle, loadFont, type Formatting } from "@/lib/fonts";
+import TextFormattingToolbar from "./TextFormattingToolbar";
+import { textOperation } from "@/lib/textLayout";
 import ThemeToggle from "@/components/ThemeToggle";
 import UploadDropzone from "@/components/UploadDropzone";
 import { useFileStore } from "@/components/FileStore";
-import { createJob, downloadUrl, formatBytes, getJob, renderPage, type Job } from "@/lib/api";
+import { createJob, downloadUrl, getJob, renderPage, type Job } from "@/lib/api";
 import { translate, type Language, type MessageKey } from "@/lib/i18n";
 import { newId, type EditorOp, type EditorTool } from "@/components/editor/types";
 
@@ -125,18 +126,35 @@ export default function FullEditor() {
   const [filename, setFilename] = useState("Untitled document");
   const [tab, setTab] = useState("edit");
   const [tool, setTool] = useState<EditorTool>("select");
-  const [color, setColor] = useState("#E63946");
-  const [fontSize, setFontSize] = useState(16);
-  const [opacity, setOpacity] = useState(1);
-  const [stroke, setStroke] = useState(3);
+  const [textDefaults, setTextDefaults] = useState<Formatting>(defaults);
+  const [drawer, setDrawer] = useState(false);
+  const workspace = useRef<HTMLElement>(null);
+  const clipboard = useRef<EditorOp | null>(null);
+  const selected = operations.find(op => op.id === selectedId && op.page === page);
+  const isText = selected?.type === "text" || selected?.type === "textbox";
+  const formatting = isText ? selected : textDefaults;
+  const showFormat = isText || tool === "text" || tool === "textbox";
+  function changeFormat(patch: Formatting) {
+    if (isText) updateOperation({ ...selected, ...patch });
+    else setTextDefaults(current => ({ ...current, ...patch }));
+  }
+  function duplicate(op: EditorOp) {
+    const copy = { ...op, id: newId(), x: op.x + 12, y: op.y + 12, page };
+    addOperation(copy);
+    setSelectedId(copy.id);
+  }
+  useEffect(() => { setSelectedId(null); setDrawer(false); }, [page, file]);
+
   const [saveStatus, setSaveStatus] = useState<"editing" | "saving" | "saved" | "failed">("saved");
   const [sessionId, setSessionId] = useState("");
 
   useEffect(() => {
-    const existing = sessionStorage.getItem("changekaro-editor-session");
-    const id = existing || crypto.randomUUID();
-    if (!existing) sessionStorage.setItem("changekaro-editor-session", id);
-    setSessionId(id);
+    try {
+      const existing = sessionStorage.getItem("changekaro-editor-session");
+      const id = existing || crypto.randomUUID();
+      if (!existing) sessionStorage.setItem("changekaro-editor-session", id);
+      setSessionId(id);
+    } catch { setSessionId(newId()); }
   }, []);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [showMore, setShowMore] = useState(false);
@@ -149,13 +167,15 @@ export default function FullEditor() {
   const revision = useRef(0);
 
   useEffect(() => {
-    const saved = localStorage.getItem("changekaro-lang");
-    if (saved === "hi") setLanguage("hi");
+    try {
+      const saved = localStorage.getItem("changekaro-lang");
+      if (saved === "hi") setLanguage("hi");
+    } catch { /* storage blocked */ }
   }, []);
 
   const changeLanguage = (next: Language) => {
     setLanguage(next);
-    localStorage.setItem("changekaro-lang", next);
+    try { localStorage.setItem("changekaro-lang", next); } catch { /* session only */ }
   };
 
   useEffect(() => {
@@ -169,7 +189,8 @@ export default function FullEditor() {
       pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
       const loaded = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       if (cancelled) return;
-      setPdfDocument(loaded);
+      if (window.innerWidth < 768) setZoom(Math.min(1, (window.innerWidth - 36) / (await loaded.getPage(1)).getViewport({scale:1}).width));
+      if (cancelled) return;
       setPageCount(loaded.numPages);
       setPage(1);
       const initial: RotationMap = {};
@@ -177,6 +198,8 @@ export default function FullEditor() {
         const pdfPage = await loaded.getPage(number);
         initial[number] = pdfPage.rotate;
       }
+      if (cancelled) return;
+      setPdfDocument(loaded);
       setBaseRotations(initial);
       setRotations(initial);
       setSelectedPages([]);
@@ -195,6 +218,7 @@ export default function FullEditor() {
       const pdfPage = await pdfDocument.getPage(page);
       const rotation = rotations[page] ?? pdfPage.rotate;
       const viewport = pdfPage.getViewport({ scale: 1, rotation });
+      if (cancelled) return;
       setPageSize({ width: viewport.width, height: viewport.height });
 
       const source = await renderPage(file, page, rotation, 1);
@@ -206,19 +230,25 @@ export default function FullEditor() {
         image.onerror = () => resolve();
       });
       if (!cancelled) setPageImage(image);
+    })().catch(() => { if (!cancelled) setError("A page could not be rendered."); });
+    return () => { cancelled = true; };
+  }, [pdfDocument, file, page, rotations]);
 
+  useEffect(() => {
+    if (!pdfDocument || !file) return;
+    let cancelled = false;
+    (async () => {
       const total = Math.min(pdfDocument.numPages, 60);
       const result: string[] = [];
       for (let number = 1; number <= total && !cancelled; number += 1) {
         const thumb = await renderPage(file, number, rotations[number] ?? baseRotations[number] ?? 0, 0.16);
+        if (cancelled) return;
         result.push(thumb);
         setThumbnails([...result]);
       }
-    })().catch(() => setError("A page could not be rendered."));
+    })().catch(() => { if (!cancelled) setError("A page could not be rendered."); });
     return () => { cancelled = true; };
-  }, [pdfDocument, file, page, rotations, baseRotations]);
-
-
+  }, [pdfDocument, file, rotations, baseRotations]);
 
   useEffect(() => {
     Promise.all(
@@ -238,6 +268,7 @@ export default function FullEditor() {
 
   const commit = useCallback(
     (next: EditorOp[], nextFilename = filename, nextRotations = rotations) => {
+      setJob(null);
       setPast((current) => [...current.slice(-49), { operations, filename, rotations }]);
       setFuture([]);
       setOperations(next);
@@ -249,7 +280,7 @@ export default function FullEditor() {
   );
 
   useEffect(() => {
-    if (!sessionId) return;
+    if (!sessionId || !pdfDocument) return;
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
     setSaveStatus("editing");
     saveTimer.current = window.setTimeout(() => {
@@ -266,7 +297,7 @@ export default function FullEditor() {
       }
     }, 500);
     return () => { if (saveTimer.current) window.clearTimeout(saveTimer.current); };
-  }, [operations, filename, page, rotations, sessionId]);
+  }, [operations, filename, page, rotations, sessionId, pdfDocument]);
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -281,6 +312,7 @@ export default function FullEditor() {
 
   function undo() {
     if (past.length === 0) return;
+    setJob(null);
     const previous = past[past.length - 1];
     setFuture((current) => [...current, { operations, filename, rotations }]);
     setPast((current) => current.slice(0, -1));
@@ -291,6 +323,7 @@ export default function FullEditor() {
 
   function redo() {
     if (future.length === 0) return;
+    setJob(null);
     const next = future[future.length - 1];
     setPast((current) => [...current, { operations, filename, rotations }]);
     setFuture((current) => current.slice(0, -1));
@@ -302,7 +335,26 @@ export default function FullEditor() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const modifier = event.ctrlKey || event.metaKey;
-      if (modifier && event.key.toLowerCase() === "z") {
+      const key = event.key.toLowerCase();
+      if (event.isComposing || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+      const target = event.target as HTMLElement;
+      const typing = target.matches("input, textarea, select") || target.isContentEditable;
+      const shortcut = key === "b" ? "bold" : key === "i" ? "italic" : key === "u" ? "underline" : null;
+      if (modifier && shortcut && showFormat && (!typing || target.matches("textarea[data-edit-text]"))) {
+        event.preventDefault();
+        const patch = { [shortcut]: !formatting[shortcut] };
+        if (canStyle({ ...formatting, ...patch })) changeFormat(patch);
+        return;
+      }
+      if (typing && !(modifier && key === "s")) return;
+      if (modifier && isText && (key === "c" || key === "d") && !window.getSelection()?.toString()) {
+        event.preventDefault();
+        if (key === "c") clipboard.current = selected;
+        else duplicate(selected);
+      } else if (modifier && key === "v" && clipboard.current) {
+        event.preventDefault();
+        duplicate(clipboard.current);
+      } else if (modifier && event.key.toLowerCase() === "z") {
         event.preventDefault();
         if (event.shiftKey) redo();
         else undo();
@@ -311,27 +363,30 @@ export default function FullEditor() {
         redo();
       } else if (modifier && event.key.toLowerCase() === "s") {
         event.preventDefault();
-        revision.current += 1;
-        localStorage.setItem(
-          `changekaro-editor-${sessionId}`,
-          JSON.stringify({ revision: revision.current, operations, filename, page, rotations, savedAt: Date.now() }),
-        );
-        setSaveStatus("saved");
+        try {
+          revision.current += 1;
+          localStorage.setItem(
+            `changekaro-editor-${sessionId}`,
+            JSON.stringify({ revision: revision.current, operations, filename, page, rotations, savedAt: Date.now() }),
+          );
+          setSaveStatus("saved");
+        } catch { setSaveStatus("failed"); }
       } else if (modifier && event.key.toLowerCase() === "f") {
         event.preventDefault();
         (document.getElementById("editor-search") as HTMLInputElement | null)?.focus();
-      } else if (event.key === "Delete" && selectedId) {
+      } else if ((event.key === "Delete" || event.key === "Backspace") && selected) {
         event.preventDefault();
         commit(operations.filter((operation) => operation.id !== selectedId));
         setSelectedId(null);
       } else if (event.key === "Escape") {
+        setShowShortcuts(false); setDrawer(false); setShowMore(false);
         setTool("select");
         setSelectedId(null);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [operations, filename, page, rotations, past, future, selectedId, sessionId, commit]);
+  }, [operations, filename, page, rotations, past, future, selectedId, sessionId, commit, tool, formatting, selected]);
 
   function updateOperation(operation: EditorOp) {
     commit(operations.map((item) => (item.id === operation.id ? operation : item)));
@@ -339,6 +394,7 @@ export default function FullEditor() {
 
   function addOperation(operation: EditorOp) {
     commit([...operations, { ...operation, page }]);
+    if (operation.type === "text" || operation.type === "textbox") setTool("select");
   }
 
   function targetPages(): number[] {
@@ -390,18 +446,14 @@ export default function FullEditor() {
     );
   }
 
-  const selected = useMemo(
-    () => operations.find((operation) => operation.id === selectedId) ?? null,
-    [operations, selectedId],
-  );
-
   function toBackendOperations(): Record<string, unknown>[] {
     return operations
       .map((operation) => {
+        if (operation.type === "text" || operation.type === "textbox") return textOperation(operation);
         const common = {
           page: operation.page,
           x: Math.round(operation.x),
-          y: Math.round(operation.y + (operation.type === "text" ? operation.fontSize || 16 : 0)),
+          y: Math.round(operation.y),
           x2: Math.round((operation.x2 ?? operation.x + (operation.width || 100))),
           y2: Math.round((operation.y2 ?? operation.y + (operation.height || 40))),
           text: operation.text ?? "",
@@ -409,7 +461,7 @@ export default function FullEditor() {
           color: operation.color || "#242424",
         };
         const mapping: Record<string, string> = {
-          text: "text", textbox: "text", rect: "rect", circle: "circle", arrow: "arrow",
+          rect: "rect", circle: "circle", arrow: "arrow",
           line: "line", highlight: "highlight-box", freehand: "freehand", note: "annotation", image: "image",
         };
         return {
@@ -439,22 +491,27 @@ export default function FullEditor() {
     setJob(null);
     setPhase("uploading");
     try {
+      await Promise.all(operations.filter(op => op.type === "text" || op.type === "textbox").map(loadFont))
+        .catch(() => { throw new Error(t("unavailable")); });
       const created = await createJob("edit-pdf", [file, ...images], {
         operations: toBackendOperations(),
         rotations,
       });
       setPhase("queued");
       const jobId = created.job_id;
-      const deadline = Date.now() + 90000;
       const timer = window.setInterval(async () => {
         try {
           const current = await getJob(jobId);
           if (current.status === "done") {
             setJob(current);
             setPhase("done");
+            workspace.current?.scrollTo(0, 0);
             window.clearInterval(timer);
           } else if (current.status === "error") {
-            setError(current.error || "Applying changes failed.");
+            setError(current.error?.includes("Unsupported characters") ? t("unsupported") :
+              current.error?.includes("Font unavailable") ? t("unavailable") :
+              current.error?.includes("Invalid text formatting") ? t("invalidFormat") : current.error || "Applying changes failed.");
+            workspace.current?.scrollTo(0, 0);
             setPhase("error");
             window.clearInterval(timer);
           } else {
@@ -466,10 +523,10 @@ export default function FullEditor() {
           window.clearInterval(timer);
         }
       }, 1000);
-      void deadline;
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Upload failed.");
       setPhase("error");
+      workspace.current?.scrollTo(0, 0);
     }
   }
 
@@ -478,8 +535,14 @@ export default function FullEditor() {
   const zoomIn = () => setZoom((value) => Math.min(4, Number((value + 0.1).toFixed(2))));
   const zoomOut = () => setZoom((value) => Math.max(0.25, Number((value - 0.1).toFixed(2))));
 
+  function fit(full: boolean) {
+    const area = workspace.current;
+    if (area) setZoom(Math.max(.1, Math.min(2, (area.clientWidth - 36) / pageSize.width,
+      full ? (area.clientHeight - 86) / pageSize.height : 2)));
+  }
+
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col bg-surface dark:bg-night-bg">
+    <div className="full-editor flex h-[calc(100dvh-4rem)] min-h-[480px] flex-col bg-surface dark:bg-night-bg">
       <header className="flex flex-wrap items-center gap-3 border-b border-line bg-white px-4 py-2 dark:border-night-border dark:bg-night-panel">
         <Link href="/" className="flex items-center gap-2 font-bold text-ink dark:text-night-text">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">C</span>
@@ -493,7 +556,7 @@ export default function FullEditor() {
           className="min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-medium text-ink hover:border-line focus:border-primary focus:outline-none dark:text-night-text dark:hover:border-night-border"
         />
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-          saveStatus === "saved" ? "bg-success/10 text-success" : saveStatus === "failed" ? "bg-danger/10 text-danger" : "bg-primary-soft text-primary"
+          saveStatus === "saved" ? "bg-success/10 text-success" : saveStatus === "failed" ? "bg-danger/10 text-danger" : "bg-[var(--editor-active)] text-primary"
         }`}>
           {saveStatus === "saved" ? <CheckCircle2 size={12} className="mr-1 inline" /> : saveStatus === "saving" ? <Loader2 size={12} className="mr-1 inline animate-spin" /> : null}
           {t(saveStatus === "failed" ? "saveFailed" : saveStatus === "saving" ? "saving" : saveStatus === "editing" ? "editing" : "saved")}
@@ -501,9 +564,10 @@ export default function FullEditor() {
         <div className="flex items-center gap-1">
           <button onClick={undo} disabled={past.length === 0} title={t("undo")} aria-label={t("undo")} className="rounded-lg p-2 text-muted hover:bg-surface disabled:opacity-40 dark:hover:bg-night-elevated"><Undo2 size={18} /></button>
           <button onClick={redo} disabled={future.length === 0} title={t("redo")} aria-label={t("redo")} className="rounded-lg p-2 text-muted hover:bg-surface disabled:opacity-40 dark:hover:bg-night-elevated"><Redo2 size={18} /></button>
-          <button onClick={() => window.print()} title={t("print")} aria-label={t("print")} className="rounded-lg p-2 text-muted hover:bg-surface dark:hover:bg-night-elevated"><Printer size={18} /></button>
+          <button onClick={() => { setSelectedId(null); requestAnimationFrame(() => requestAnimationFrame(() => window.print())); }} title={t("print")} aria-label={t("print")} className="rounded-lg p-2 text-muted hover:bg-surface dark:hover:bg-night-elevated"><Printer size={18} /></button>
           <button onClick={() => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }} title={t("fullscreen")} aria-label={t("fullscreen")} className="rounded-lg p-2 text-muted hover:bg-surface dark:hover:bg-night-elevated"><Fullscreen size={18} /></button>
-          <button onClick={applyChanges} disabled={!file || isBusy} title={t("download")} className="btn-primary ml-1 px-3 py-2 text-xs sm:text-sm">
+          <button className="rounded-lg p-2 lg:hidden" title={t("properties")} aria-label={t("properties")} onClick={() => setDrawer(true)}><SlidersHorizontal size={17}/></button>
+          <button onClick={applyChanges} disabled={!file || isBusy} aria-label={t("download")} title={t("download")} className="btn-primary ml-1 px-3 py-2 text-xs sm:text-sm">
             {isBusy ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
             <span className="hidden sm:inline">{t("download")}</span>
           </button>
@@ -513,7 +577,7 @@ export default function FullEditor() {
               <div className="absolute right-0 top-10 z-50 w-56 rounded-xl border border-line bg-white p-2 shadow-card dark:border-night-border dark:bg-night-panel">
                 <button onClick={() => { setShowShortcuts(true); setShowMore(false); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink hover:bg-surface dark:text-night-text dark:hover:bg-night-elevated"><Keyboard size={16} /> {t("shortcuts")}</button>
                 <button onClick={() => { changeLanguage(language === "en" ? "hi" : "en"); setShowMore(false); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink hover:bg-surface dark:text-night-text dark:hover:bg-night-elevated"><Languages size={16} /> {language === "en" ? "हिन्दी" : "English"}</button>
-                <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink dark:text-night-text"><ThemeToggle /> {t("theme")}</div>
+                <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink dark:text-night-text"><ThemeToggle language={language} /> {t("theme")}</div>
                 <Link href="/tools" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink hover:bg-surface dark:text-night-text dark:hover:bg-night-elevated"><SlidersHorizontal size={16} /> All tools</Link>
               </div>
             )}
@@ -521,13 +585,13 @@ export default function FullEditor() {
         </div>
       </header>
 
-      <nav className="flex flex-wrap items-center gap-1 border-b border-line bg-white px-3 py-1.5 dark:border-night-border dark:bg-night-panel">
+      <nav className="flex shrink-0 overflow-x-auto whitespace-nowrap items-center gap-1 border-b border-line bg-white px-3 py-1.5 dark:border-night-border dark:bg-night-panel">
         {TOOL_TABS.map((entry) => (
           <button
             key={entry.key}
             onClick={() => { setTab(entry.key); if (entry.tools.length) setTool(entry.tools[0].key); }}
             className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-              tab === entry.key ? "bg-primary-soft text-primary dark:bg-primary/20 dark:text-[#FF8A93]" : "text-muted hover:text-primary dark:text-night-muted"
+              tab === entry.key ? "bg-[var(--editor-active)] text-primary dark:bg-primary/20 dark:text-[#FF8A93]" : "text-muted hover:text-primary dark:text-night-muted"
             }`}
           >
             {t(entry.label)}
@@ -535,13 +599,13 @@ export default function FullEditor() {
         ))}
       </nav>
 
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-line bg-white px-3 py-1.5 dark:border-night-border dark:bg-night-panel">
+      <div className="flex shrink-0 whitespace-nowrap items-center gap-1 overflow-x-auto border-b border-line bg-white px-3 py-1.5 dark:border-night-border dark:bg-night-panel">
         {TOOL_TABS.find((entry) => entry.key === tab)?.tools.length ? (
           TOOL_TABS.find((entry) => entry.key === tab)?.tools.map((item) => (
             <button
               key={item.key}
-              onClick={() => setTool(item.key)}
-              title={t(item.label)}
+              onClick={() => { setTool(item.key); if (item.key !== "select") setSelectedId(null); }}
+              aria-label={t(item.label)} title={t(item.label)}
               className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${
                 tool === item.key ? "bg-primary text-white" : "text-muted hover:bg-surface dark:text-night-muted dark:hover:bg-night-elevated"
               }`}
@@ -552,16 +616,18 @@ export default function FullEditor() {
         ) : (
           <span className="text-xs text-muted dark:text-night-muted">{t("planned")}</span>
         )}
+
         <span className="ml-auto flex items-center gap-2 text-xs text-muted dark:text-night-muted">
           <button onClick={zoomOut} title={t("zoomOut")} className="rounded p-1 hover:bg-surface dark:hover:bg-night-elevated"><ZoomOut size={15} /></button>
           {Math.round(zoom * 100)}%
           <button onClick={zoomIn} title={t("zoomIn")} className="rounded p-1 hover:bg-surface dark:hover:bg-night-elevated"><ZoomIn size={15} /></button>
           <button onClick={() => setZoom(1)} title={t("actualSize")} className="rounded px-2 py-1 hover:bg-surface dark:hover:bg-night-elevated">1:1</button>
-          <button onClick={() => setZoom(Math.min(2, 760 / pageSize.width))} title={t("fitWidth")} className="rounded px-2 py-1 hover:bg-surface dark:hover:bg-night-elevated">{t("fitWidth")}</button>
-          <button onClick={() => setZoom(Math.min(2, Math.min(760 / pageSize.width, 700 / pageSize.height)))} title={t("fitPage")} className="rounded px-2 py-1 hover:bg-surface dark:hover:bg-night-elevated">{t("fitPage")}</button>
+          <button onClick={() => fit(false)} title={t("fitWidth")} className="rounded px-2 py-1 hover:bg-surface dark:hover:bg-night-elevated">{t("fitWidth")}</button>
+          <button onClick={() => fit(true)} title={t("fitPage")} className="rounded px-2 py-1 hover:bg-surface dark:hover:bg-night-elevated">{t("fitPage")}</button>
         </span>
       </div>
 
+      {showFormat && <TextFormattingToolbar style={formatting} change={changeFormat} language={language} />}
       {tab === "pages" && (
         <div className="flex flex-wrap items-center gap-2 border-b border-line bg-white px-3 py-2 dark:border-night-border dark:bg-night-panel">
           <span className="text-xs font-medium text-muted dark:text-night-muted">{t("applyTo")}</span>
@@ -635,13 +701,14 @@ export default function FullEditor() {
             <div className="space-y-2">
               {thumbnails.map((source, index) => {
                 const number = index + 1;
+                if (query.trim() && !String(number).includes(query.trim())) return null;
                 const selectedPage = selectedPages.includes(number);
                 const rotation = rotations[number] ?? baseRotations[number] ?? 0;
                 const rotated = rotation !== (baseRotations[number] ?? 0);
                 return (
                   <div
                     key={index}
-                    className={`relative rounded-lg border p-1 ${page === number ? "border-primary bg-primary-soft" : selectedPage ? "border-success" : "border-line hover:border-primary dark:border-night-border"}`}
+                    className={`relative rounded-lg border p-1 ${page === number ? "border-primary bg-[var(--editor-active)]" : selectedPage ? "border-success" : "border-line hover:border-primary dark:border-night-border"}`}
                   >
                     <button onClick={() => setPage(number)} className="block w-full text-left" title={`${t("page")} ${number}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -666,9 +733,16 @@ export default function FullEditor() {
           </aside>
         )}
 
-        <main className="relative min-w-0 flex-1 overflow-auto bg-[#E9E9EC] p-4 dark:bg-night-bg">
+        <main ref={workspace} className="relative min-w-0 flex-1 overflow-auto bg-[var(--editor-workspace)] p-2 sm:p-4">
           {!sidebarOpen && (
             <button onClick={() => setSidebarOpen(true)} className="absolute left-2 top-2 z-10 rounded-lg border border-line bg-white p-2 text-muted dark:border-night-border dark:bg-night-panel"><PanelLeftOpen size={16} /></button>
+          )}
+          {error && <p role="alert" className="mb-2 sticky left-0 text-sm text-danger">{error}</p>}
+          {phase === "done" && job && (
+            <div className="mx-auto mb-2 flex flex-wrap items-center justify-between gap-2 max-w-xl rounded-xl border border-success/30 bg-white p-4 dark:bg-night-panel">
+              <p className="flex items-center gap-2 text-sm font-semibold text-success"><CheckCircle2 size={18} /> {t("ready")}</p>
+              <a href={job.download_url ? downloadUrl(job.download_url) : "#"} download className="btn-primary"><Download size={16} /> {t("download")}</a>
+            </div>
           )}
           {!file ? (
             <div className="mx-auto max-w-xl rounded-2xl border border-line bg-white p-6 shadow-card dark:border-night-border dark:bg-night-panel">
@@ -690,8 +764,9 @@ export default function FullEditor() {
                 <span className="text-sm text-muted">{t("of")} {pageCount}</span>
                 <button onClick={() => setPage((value) => Math.min(pageCount, value + 1))} disabled={page >= pageCount} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm disabled:opacity-40 dark:border-night-border dark:bg-night-panel dark:text-night-text">{t("page")} {page + 1} <ChevronRight size={15} className="inline" /></button>
               </div>
-              <div className="overflow-hidden rounded bg-white shadow-card ring-1 ring-black/5">
+              <div className="pdf-paper overflow-hidden rounded bg-white shadow-card ring-1 ring-black/5">
                 <EditorCanvas
+                  language={language} defaultsForText={textDefaults}
                   pageImage={pageImage}
                   pageWidth={pageSize.width}
                   pageHeight={pageSize.height}
@@ -718,31 +793,27 @@ export default function FullEditor() {
               </div>
             </div>
           )}
-          {error && <p className="mt-3 text-sm text-danger">{error}</p>}
-          {phase === "done" && job && (
-            <div className="mx-auto mt-4 max-w-xl rounded-xl border border-success/30 bg-white p-4 dark:bg-night-panel">
-              <p className="flex items-center gap-2 text-sm font-semibold text-success"><CheckCircle2 size={18} /> Ready</p>
-              <a href={job.download_url ? downloadUrl(job.download_url) : "#"} download className="btn-primary mt-3"><Download size={16} /> {t("download")}</a>
-            </div>
-          )}
         </main>
 
-        <aside className="hidden w-60 shrink-0 overflow-y-auto border-l border-line bg-white p-4 dark:border-night-border dark:bg-night-panel lg:block">
+        {drawer && <button className="fixed inset-0 z-[55] bg-black/40 lg:hidden" aria-label={t("close")} onClick={() => setDrawer(false)}/>}
+        <aside className={`${drawer ? "fixed inset-x-0 bottom-0 z-[60] max-h-[70dvh] rounded-t-2xl shadow-xl lg:static lg:max-h-none" : "hidden"} shrink-0 overflow-y-auto border-l border-line bg-white p-4 dark:border-night-border dark:bg-night-panel lg:block lg:w-60`}>
+          <button className="float-right p-2 lg:hidden" aria-label={t("close")} onClick={() => setDrawer(false)}><X size={18}/></button>
           <h2 className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-night-text"><SlidersHorizontal size={15} /> {t("properties")}</h2>
           {!selected ? (
             <p className="mt-4 text-xs leading-5 text-muted dark:text-night-muted">{t("noSelection")}</p>
           ) : (
             <div className="mt-4 space-y-4">
-              {(selected.type === "text" || selected.type === "textbox") && (
+              {isText ? (
                 <>
                   <label className="block text-xs text-muted">{t("text")}
-                    <input value={selected.text ?? ""} onChange={(event) => updateOperation({ ...selected, text: event.target.value })} className="mt-1 w-full rounded-lg border border-line px-2 py-1.5 dark:border-night-border dark:bg-night-elevated dark:text-night-text" />
+                    <textarea data-edit-text maxLength={10000} rows={3} value={selected.text ?? ""}
+                      onChange={event => updateOperation({ ...selected, text: event.target.value })}
+                      className="mt-1 w-full rounded-lg border border-line p-2 text-base text-ink dark:border-night-border dark:bg-night-elevated dark:text-night-text" />
                   </label>
-                  <label className="block text-xs text-muted">{t("fontSize")}
-                    <input type="number" value={selected.fontSize ?? 16} onChange={(event) => updateOperation({ ...selected, fontSize: Number(event.target.value) })} className="mt-1 w-full rounded-lg border border-line px-2 py-1.5 dark:border-night-border dark:bg-night-elevated dark:text-night-text" />
-                  </label>
+                  <TextFormattingToolbar panel style={selected} change={changeFormat} language={language} />
+                  <button onClick={() => duplicate(selected)} className="flex items-center gap-2 text-sm"><Copy size={16}/>{t("duplicate")}</button>
                 </>
-              )}
+              ) : <>
               <label className="block text-xs text-muted">{t("color")}
                 <input type="color" value={selected.color ?? "#E63946"} onChange={(event) => updateOperation({ ...selected, color: event.target.value })} className="mt-1 h-9 w-full rounded border border-line dark:border-night-border" />
               </label>
@@ -752,6 +823,7 @@ export default function FullEditor() {
               <label className="block text-xs text-muted">{t("stroke")}
                 <input type="number" value={selected.stroke ?? 3} onChange={(event) => updateOperation({ ...selected, stroke: Number(event.target.value) })} className="mt-1 w-full rounded-lg border border-line px-2 py-1.5 dark:border-night-border dark:bg-night-elevated dark:text-night-text" />
               </label>
+              </>}
               <div className="grid grid-cols-2 gap-2">
                 <label className="block text-xs text-muted">X
                   <input type="number" value={Math.round(selected.x)} onChange={(event) => updateOperation({ ...selected, x: Number(event.target.value) })} className="mt-1 w-full rounded-lg border border-line px-2 py-1.5 dark:border-night-border dark:bg-night-elevated dark:text-night-text" />
@@ -769,7 +841,7 @@ export default function FullEditor() {
         </aside>
       </div>
 
-      <footer className="flex flex-wrap items-center gap-4 border-t border-line bg-white px-4 py-1.5 text-xs text-muted dark:border-night-border dark:bg-night-panel dark:text-night-muted">
+      <footer className="flex shrink-0 overflow-x-auto whitespace-nowrap items-center gap-4 border-t border-line bg-white px-4 py-1.5 text-xs text-muted dark:border-night-border dark:bg-night-panel dark:text-night-muted">
         <span>{t("page")} {page} {t("of")} {pageCount}</span>
         <span>{Math.round(zoom * 100)}%</span>
         <span>{Math.round(pageSize.width)} × {Math.round(pageSize.height)} pt</span>
@@ -786,7 +858,7 @@ export default function FullEditor() {
           </div>
         </div>
       )}
-      <span className="hidden"><Moon /><Sun /><RotateCw /><Plus /><Search /></span>
+
     </div>
   );
 }

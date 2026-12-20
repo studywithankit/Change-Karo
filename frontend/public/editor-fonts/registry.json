@@ -1,0 +1,984 @@
+[
+  {
+    "id": "abrilfatface",
+    "name": "Abril Fatface",
+    "category": "display",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3835
+  },
+  {
+    "id": "allura",
+    "name": "Allura",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.175
+  },
+  {
+    "id": "anton",
+    "name": "Anton",
+    "category": "display",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.42358
+  },
+  {
+    "id": "archivoblack",
+    "name": "Archivo Black",
+    "category": "display",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.334
+  },
+  {
+    "id": "arvo",
+    "name": "Arvo",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.35693
+  },
+  {
+    "id": "bebasneue",
+    "name": "Bebas Neue",
+    "category": "display",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3
+  },
+  {
+    "id": "bitter",
+    "name": "Bitter",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.335
+  },
+  {
+    "id": "caladea",
+    "name": "Caladea",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.325
+  },
+  {
+    "id": "carlito",
+    "name": "Carlito",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3418
+  },
+  {
+    "id": "caveat",
+    "name": "Caveat",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.33
+  },
+  {
+    "id": "crimsontext",
+    "name": "Crimson Text",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.29932
+  },
+  {
+    "id": "dmsans",
+    "name": "DM Sans",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.341,
+    "opticalSize": 9
+  },
+  {
+    "id": "dancingscript",
+    "name": "Dancing Script",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.32
+  },
+  {
+    "id": "ebgaramond",
+    "name": "EB Garamond",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3545
+  },
+  {
+    "id": "firacode",
+    "name": "Fira Code",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.334
+  },
+  {
+    "id": "firasans",
+    "name": "Fira Sans",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.335
+  },
+  {
+    "id": "greatvibes",
+    "name": "Great Vibes",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.225
+  },
+  {
+    "id": "hind",
+    "name": "Hind",
+    "category": "indic",
+    "language": "Hindi Devanagari Marathi Nepali",
+    "sample": "नमस्ते भारत",
+    "faces": {
+      "700": "normal700.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.2545
+  },
+  {
+    "id": "ibmplexmono",
+    "name": "IBM Plex Mono",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.375
+  },
+  {
+    "id": "inconsolata",
+    "name": "Inconsolata",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3345
+  },
+  {
+    "id": "inter",
+    "name": "Inter",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.36377,
+    "opticalSize": 14
+  },
+  {
+    "id": "jetbrainsmono",
+    "name": "JetBrains Mono",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.36
+  },
+  {
+    "id": "kalam",
+    "name": "Kalam",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.266
+  },
+  {
+    "id": "lato",
+    "name": "Lato",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.387
+  },
+  {
+    "id": "liberationmono",
+    "name": "Liberation Mono",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.26611
+  },
+  {
+    "id": "liberationsans",
+    "name": "Liberation Sans",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.34668
+  },
+  {
+    "id": "liberationserif",
+    "name": "Liberation Serif",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3374
+  },
+  {
+    "id": "librebaskerville",
+    "name": "Libre Baskerville",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.35
+  },
+  {
+    "id": "lobster",
+    "name": "Lobster",
+    "category": "display",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.375
+  },
+  {
+    "id": "lora",
+    "name": "Lora",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.366
+  },
+  {
+    "id": "manrope",
+    "name": "Manrope",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.383
+  },
+  {
+    "id": "merriweather",
+    "name": "Merriweather",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3555,
+    "opticalSize": 18
+  },
+  {
+    "id": "montserrat",
+    "name": "Montserrat",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3585
+  },
+  {
+    "id": "mukta",
+    "name": "Mukta",
+    "category": "indic",
+    "language": "Hindi Devanagari Marathi Nepali",
+    "sample": "नमस्ते भारत",
+    "faces": {
+      "700": "normal700.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.299
+  },
+  {
+    "id": "mulish",
+    "name": "Mulish",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3775
+  },
+  {
+    "id": "notosans",
+    "name": "Noto Sans",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.388
+  },
+  {
+    "id": "notosansbengali",
+    "name": "Noto Sans Bengali",
+    "category": "indic",
+    "language": "Bengali",
+    "sample": "নমস্কার",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.2545
+  },
+  {
+    "id": "notosansdevanagari",
+    "name": "Noto Sans Devanagari",
+    "category": "indic",
+    "language": "Hindi Devanagari Marathi Nepali",
+    "sample": "नमस्ते भारत",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.244
+  },
+  {
+    "id": "notosansgujarati",
+    "name": "Noto Sans Gujarati",
+    "category": "indic",
+    "language": "Gujarati",
+    "sample": "નમસ્તે",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.244
+  },
+  {
+    "id": "notosansgurmukhi",
+    "name": "Noto Sans Gurmukhi",
+    "category": "indic",
+    "language": "Punjabi Gurmukhi",
+    "sample": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.244
+  },
+  {
+    "id": "notosanskannada",
+    "name": "Noto Sans Kannada",
+    "category": "indic",
+    "language": "Kannada",
+    "sample": "ನಮಸ್ಕಾರ",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.1345
+  },
+  {
+    "id": "notosansmalayalam",
+    "name": "Noto Sans Malayalam",
+    "category": "indic",
+    "language": "Malayalam",
+    "sample": "നമസ്കാരം",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.2405
+  },
+  {
+    "id": "notosansoriya",
+    "name": "Noto Sans Oriya",
+    "category": "indic",
+    "language": "Odia",
+    "sample": "ନମସ୍କାର",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.388
+  },
+  {
+    "id": "notosanstamil",
+    "name": "Noto Sans Tamil",
+    "category": "indic",
+    "language": "Tamil",
+    "sample": "வணக்கம்",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.25
+  },
+  {
+    "id": "notosanstelugu",
+    "name": "Noto Sans Telugu",
+    "category": "indic",
+    "language": "Telugu",
+    "sample": "నమస్కారం",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.193
+  },
+  {
+    "id": "notoserif",
+    "name": "Noto Serif",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.388
+  },
+  {
+    "id": "notoserifdevanagari",
+    "name": "Noto Serif Devanagari",
+    "category": "indic",
+    "language": "Hindi Devanagari Marathi Nepali",
+    "sample": "नमस्ते भारत",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.1525
+  },
+  {
+    "id": "nunito",
+    "name": "Nunito",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.329
+  },
+  {
+    "id": "nunitosans",
+    "name": "Nunito Sans",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.329,
+    "opticalSize": 12
+  },
+  {
+    "id": "opensans",
+    "name": "Open Sans",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.38794
+  },
+  {
+    "id": "oswald",
+    "name": "Oswald",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.452
+  },
+  {
+    "id": "ptserif",
+    "name": "PT Serif",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3765
+  },
+  {
+    "id": "pacifico",
+    "name": "Pacifico",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.425
+  },
+  {
+    "id": "playfairdisplay",
+    "name": "Playfair Display",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.4155
+  },
+  {
+    "id": "poppins",
+    "name": "Poppins",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.35
+  },
+  {
+    "id": "quicksand",
+    "name": "Quicksand",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.375
+  },
+  {
+    "id": "raleway",
+    "name": "Raleway",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.353
+  },
+  {
+    "id": "roboto",
+    "name": "Roboto",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3418
+  },
+  {
+    "id": "robotomono",
+    "name": "Roboto Mono",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.38843
+  },
+  {
+    "id": "robotoslab",
+    "name": "Roboto Slab",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "RobotoSlab.ttf",
+      "700": "RobotoSlab.ttf"
+    },
+    "license": "LICENSE.txt",
+    "baseline": 0.38843
+  },
+  {
+    "id": "rubik",
+    "name": "Rubik",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3425
+  },
+  {
+    "id": "sacramento",
+    "name": "Sacramento",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.20044
+  },
+  {
+    "id": "satisfy",
+    "name": "Satisfy",
+    "category": "script",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "Satisfy-Regular.ttf"
+    },
+    "license": "LICENSE.txt",
+    "baseline": 0.22266
+  },
+  {
+    "id": "sourcecodepro",
+    "name": "Source Code Pro",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3555
+  },
+  {
+    "id": "sourcesans3",
+    "name": "Source Sans 3",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.312
+  },
+  {
+    "id": "sourceserif4",
+    "name": "Source Serif 4",
+    "category": "serif",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3505,
+    "opticalSize": 20
+  },
+  {
+    "id": "spacemono",
+    "name": "Space Mono",
+    "category": "mono",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "700": "normal700.ttf",
+      "700i": "italic700.ttf",
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3795
+  },
+  {
+    "id": "tirodevanagarihindi",
+    "name": "Tiro Devanagari Hindi",
+    "category": "indic",
+    "language": "Hindi Devanagari Marathi Nepali",
+    "sample": "नमस्ते भारत",
+    "faces": {
+      "400i": "italic400.ttf",
+      "400": "normal400.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.255
+  },
+  {
+    "id": "ubuntu",
+    "name": "Ubuntu",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400": "Ubuntu-Regular.ttf",
+      "700": "Ubuntu-Bold.ttf",
+      "400i": "Ubuntu-Italic.ttf",
+      "700i": "Ubuntu-BoldItalic.ttf"
+    },
+    "license": "UFL.txt",
+    "baseline": 0.3715,
+    "browserFormat": "ttf"
+  },
+  {
+    "id": "worksans",
+    "name": "Work Sans",
+    "category": "sans",
+    "language": "English Latin",
+    "sample": "The quick brown fox",
+    "faces": {
+      "400i": "italic.ttf",
+      "700i": "italic.ttf",
+      "400": "normal.ttf",
+      "700": "normal.ttf"
+    },
+    "license": "OFL.txt",
+    "baseline": 0.3435
+  }
+]

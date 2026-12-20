@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -16,6 +17,7 @@ import ToolCard from "@/components/ToolCard";
 import { createJob, downloadUrl, formatBytes, getJob, type Job } from "@/lib/api";
 import { getTool, toolsInCategory, type OptionField, type Tool } from "@/lib/tools";
 
+const SignatureFont = dynamic(() => import("./editor/SignatureFont"));
 const MAX_SIZE = Number(process.env.NEXT_PUBLIC_MAX_UPLOAD_MB || 512) * 1024 * 1024;
 
 type Phase = "idle" | "uploading" | "queued" | "processing" | "done" | "error";
@@ -116,7 +118,8 @@ export default function ToolRunner({ slug }: { slug: string }) {
     setJob(null);
     setPhase("uploading");
     try {
-      const created = await createJob(tool!.slug, files, options);
+      const created = await createJob(tool!.slug, files, slug === "sign-pdf" && options.mode !== "image"
+        ? { ...options, fontId: options.fontId || "allura" } : options);
       setJobId(created.job_id);
       setPhase("queued");
     } catch (cause) {
@@ -187,6 +190,10 @@ export default function ToolRunner({ slug }: { slug: string }) {
             <div className="mt-8 border-t border-line dark:border-night-border pt-6">
               <h2 className="text-lg font-semibold text-ink dark:text-night-text">2. Configure</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {slug === "sign-pdf" && options.mode !== "image" && (
+                  <SignatureFont id={String(options.fontId || "allura")} text={String(options.text || "")}
+                    onChange={fontId => setOptions(current => ({ ...current, fontId }))}/>
+                )}
                 {tool.options.map((option) => (
                   <label key={option.key} className="block">
                     <span className="text-sm font-medium text-ink dark:text-night-text">{option.label}</span>

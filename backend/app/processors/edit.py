@@ -145,6 +145,40 @@ def _anchor_center(rect, position: str, elem_w: float, elem_h: float, custom_x: 
     return cx + offset_x, cy + offset_y
 
 
+def _styled_watermark(document, options, indices):
+    from math import ceil, cos, radians, sin
+    from app.processors.editor_fonts import prepare, face_key, number
+
+    op = {**options, "type": "text", "lineHeight": 1, "size": options.get("font_size", 48)}
+    if not str(op.get("text", "")).strip():
+        raise ValueError("Watermark text cannot be empty.")
+    size = number(op, "size", 48, 6, 240)
+    angle = radians(number(op, "rotation", 0, -360, 360))
+    face = prepare([op])[face_key(op)]
+    width = max(1, face.shape(op["text"], size, 0)[1])
+    dx = (cos(angle) * width - sin(angle) * size) / 2
+    dy = (sin(angle) * width + cos(angle) * size) / 2
+    op.update(width=width, height=size, lines=op["text"].split("\n"), opacity=options.get("opacity", .25),
+              color=options.get("color", "#E63946"))
+    for index in indices:
+        page = document[index]
+        rect = page.rect
+        if options.get("repeat"):
+            sx = max(40, width + number(op, "spacing_x", 120, 20, 10000))
+            sy = max(40, size + number(op, "spacing_y", 120, 20, 10000))
+            cols, rows = ceil(rect.width / sx), ceil(rect.height / sy)
+            if cols * rows > 10000:
+                raise ValueError("Invalid text formatting (too many watermarks).")
+            centers = (((i + .5)*sx, (j + .5)*sy) for i in range(cols) for j in range(rows))
+        else:
+            centers = [_anchor_center(rect, str(options.get("position", "center")), width, size,
+                                      number(op, "custom_x", 50, 0, 100), number(op, "custom_y", 50, 0, 100),
+                                      number(op, "offset_x", 0, -10000, 10000), number(op, "offset_y", 0, -10000, 10000))]
+        for x, y in centers:
+            face.draw(page, {**op, "x": x-dx, "y": y-dy})
+    face.finalize(document)
+
+
 def watermark_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> Output:
     try:
         import fitz
@@ -177,14 +211,16 @@ def watermark_pdf(input_paths: list[Path], options: dict, workspace: Workspace) 
 
         target_indices = _resolve_pages(total_pages, page_mode, custom_pages)
 
-        if mode == "text":
+        if mode == "text" and "fontId" in options:
+            _styled_watermark(document, options, target_indices)
+        elif mode == "text":
             text = str(options.get("text", "CONFIDENTIAL"))
             if not text.strip():
                 raise ValueError("Watermark text cannot be empty.")
             size = max(6.0, min(240.0, float(options.get("font_size", 48))))
             family = str(options.get("font_family", "helv")).strip().lower()
             if family not in {"helv", "tiro", "cour"}:
-                family = "helv"
+                raise ValueError("Font unavailable. Choose a listed font.")
             bold = bool(options.get("bold", False))
             italic = bool(options.get("italic", False))
             fontname = _FONT_MAP.get((family, bold, italic), "helv")
@@ -386,6 +422,10 @@ def edit_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> Ou
 
     images = [path for path in input_paths[1:] if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
 
+    faces = {}
+    if any(isinstance(op, dict) and "fontId" in op for op in operations):
+        from app.processors.editor_fonts import prepare, face_key
+        faces = prepare(operations)
     for operation in operations:
         if not isinstance(operation, dict):
             continue
@@ -395,7 +435,11 @@ def edit_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> Ou
             raise ValueError("An annotation points to a page that does not exist.")
         page = document[page_number - 1]
 
-        if kind == "text":
+        if kind in {"text", "textbox"} and "fontId" in operation:
+            faces[face_key(operation)].draw(page, operation)
+        elif kind in {"text", "textbox"} and ("fontFamily" in operation or "fontWeight" in operation):
+            raise ValueError("Font unavailable. Supply a registered font ID.")
+        elif kind == "text":
             page.insert_text(
                 (float(operation.get("x", 20)), float(operation.get("y", 30))),
                 str(operation.get("text", "")),
@@ -517,6 +561,8 @@ def edit_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> Ou
         else:
             raise ValueError("Unsupported annotation type.")
 
+    for face in faces.values():
+        face.finalize(document)
     target = workspace.outputs / "edited.pdf"
     document.save(str(target), garbage=4, deflate=True)
     document.close()
@@ -585,6 +631,14 @@ def sign_pdf(input_paths: list[Path], options: dict, workspace: Workspace) -> Ou
         if not images:
             raise ValueError("Upload a signature image first.")
         page.insert_image(rect, filename=str(images[0]), keep_proportion=True)
+    elif "fontId" in options:
+        from app.processors.editor_fonts import prepare, face_key
+        size = float(options.get("size", 22))
+        op = {**options, "type": "text", "x": x+5, "y": y+(height-size)/2, "size": size,
+              "width": width, "height": height, "lineHeight": 1, "color": "#0d2673"}
+        face = prepare([op])[face_key(op)]
+        face.draw(page, op)
+        face.finalize(document)
     else:
         page.insert_text(
             (x + 5, y + height / 2),
