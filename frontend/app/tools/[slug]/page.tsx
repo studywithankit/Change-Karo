@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTool } from "@/lib/tools";
 
 export default async function LegacyToolPage({
@@ -8,5 +8,5 @@ export default async function LegacyToolPage({
 }) {
   const { slug } = await params;
   if (!getTool(slug)) notFound();
-  redirect(`/${slug}`);
+  permanentRedirect(`/${slug}`);
 }

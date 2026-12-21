@@ -1,0 +1,2 @@
+import type {MetadataRoute} from "next"
+export default function manifest():MetadataRoute.Manifest{return {name:"ChangeKaro Student Tools",short_name:"ChangeKaro",display:"standalone",start_url:"/student-tools",scope:"/",theme_color:"#bf2533",background_color:"#ffffff",icons:[192,512].map(n=>({src:"/ck-"+n+".png",sizes:n+"x"+n,type:"image/png"}))}}

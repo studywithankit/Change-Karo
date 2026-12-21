@@ -2,17 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronDown, Globe, Menu, RefreshCw, X } from "lucide-react";
+import { Menu, RefreshCw, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "All PDF Tools", href: "/tools" },
-  { label: "Organize PDF", href: "/tools#organize" },
-  { label: "Convert PDF", href: "/tools#convert" },
-  { label: "Edit PDF", href: "/tools#edit" },
-  { label: "Security", href: "/tools#security" },
-  { label: "AI Tools", href: "/tools#ai" },
+  { label: "Student Tools", href: "/student-tools" },
+  { label: "All Tools", href: "/tools" },
+  { label: "Guides", href: "/guides" },
+  { label: "PDF Editor", href: "/edit-pdf" },
 ];
 
 export default function Navbar() {
@@ -21,7 +19,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur dark:border-night-border dark:bg-night-bg/95">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="ChangeKaro home">
+        <Link prefetch={false} href="/" className="flex items-center gap-2.5" aria-label="ChangeKaro home">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-lift">
             <RefreshCw size={20} strokeWidth={2.5} />
           </span>
@@ -32,17 +30,14 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-5 lg:flex">
           {links.map((link) => (
-            <Link
+            <Link prefetch={false}
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-primary dark:text-night-muted"
+              className="text-sm font-medium text-[#555862] transition-colors hover:text-primary dark:text-night-muted"
             >
               {link.label}
             </Link>
           ))}
-          <div className="flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-sm text-muted dark:border-night-border dark:text-night-muted">
-            <Globe size={15} /> English <ChevronDown size={14} />
-          </div>
           <ThemeToggle />
         </div>
 
@@ -64,7 +59,7 @@ export default function Navbar() {
         <div className="border-t border-line bg-white dark:border-night-border dark:bg-night-bg lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
             {links.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.label}
                 href={link.href}
                 onClick={() => setOpen(false)}
@@ -73,9 +68,6 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="mt-2 flex items-center gap-2 border-t border-line px-3 pt-3 text-sm text-muted dark:border-night-border dark:text-night-muted">
-              <Globe size={15} /> English (more languages later)
-            </div>
           </div>
         </div>
       )}

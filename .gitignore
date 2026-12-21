@@ -10,3 +10,8 @@ build/
 .next/
 
 /.tools/
+
+/storage/*/*
+!/storage/*/.gitkeep
+/storage/*.sqlite3*
+backend/.pytest_cache/

@@ -1,16 +1,4 @@
-import InfoPage from "@/components/InfoPage";
-
-export default function ContactPage() {
-  return (
-    <InfoPage title="Contact" intro="Questions, feedback or bug reports.">
-      <p>
-        ChangeKaro is still in its first release. Support is currently handled through the project
-        maintainer and the repository issue tracker.
-      </p>
-      <p>
-        When reporting a problem, include the tool you used, the browser and device, and a short
-        description of what happened. Please do not send sensitive documents.
-      </p>
-    </InfoPage>
-  );
-}
+import InfoPage from "@/components/InfoPage"
+import {meta} from "@/lib/site"
+export const metadata=meta("/contact","Contact ChangeKaro","Report a problem or suggest a correction without sending personal documents.")
+export default function Page(){return <InfoPage title="Contact ChangeKaro" intro="Report a problem or suggest a correction without sending personal documents."><p>Use the <a className="underline" href="https://github.com/studywithankit/Change-Karo/issues">project issue tracker</a> if available. Give the tool name, browser version and steps using a made-up example. Reports may be public. Never post real files, passwords, ID numbers or private links.</p></InfoPage>}

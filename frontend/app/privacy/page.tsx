@@ -1,26 +1,4 @@
-import InfoPage from "@/components/InfoPage";
-
-export default function PrivacyPage() {
-  return (
-    <InfoPage
-      title="Privacy Policy"
-      intro="What happens to the files you upload."
-    >
-      <p>
-        Files you upload are used only to perform the operation you selected. They are stored in an
-        isolated workspace with a random name and are never exposed as public files.
-      </p>
-      <p>
-        Working files are deleted shortly after processing. Finished downloads expire after a short
-        retention period configured by the server operator. Documents are not stored permanently.
-      </p>
-      <p>
-        Uploaded documents are not used for AI training. AI tools, when introduced, will be
-        described separately with their own processing and privacy notes.
-      </p>
-      <p>
-        We do not ask you to create an account, and we do not sell your documents or personal data.
-      </p>
-    </InfoPage>
-  );
-}
+import InfoPage from "@/components/InfoPage"
+import {meta} from "@/lib/site"
+export const metadata=meta("/privacy","Privacy and document handling","Where files go, what stays on this device and how to clear it.")
+export default function Page(){return <InfoPage title="Privacy and document handling" intro="Where files go, what stays on this device and how to clear it."><p>Student Tools and image pages process selected files in browser memory. Start over clears the session. Local OCR downloads public software and language data. The offline cache contains application resources. Clear it from Student Tools. Theme and language preferences can persist. Remove downloads separately.</p><p>The full PDF editor can save filenames and draft changes in browser storage. Clear site data on shared devices after saving your work. Server tools upload files and options to a job API. Server cleanup and link expiry depend on deployment settings. Keep download links private. Translation can send extracted text to an external provider.</p><p>The web host may log requests, IP addresses and page URLs. Keep personal data out of links and settings. This release adds no analytics tracker. Avoid sensitive uploads if you cannot verify the host or retention policy.</p></InfoPage>}

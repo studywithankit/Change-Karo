@@ -1,23 +1,4 @@
-import InfoPage from "@/components/InfoPage";
-
-export default function TermsPage() {
-  return (
-    <InfoPage
-      title="Terms of Service"
-      intro="The short version of the rules for using ChangeKaro."
-    >
-      <p>
-        ChangeKaro is provided free of charge for lawful document processing. You are responsible
-        for the files you upload and for having the right to process them.
-      </p>
-      <p>
-        The service is provided as-is. While we aim for accurate results, conversions and edits may
-        vary depending on the source document. Always check important output files.
-      </p>
-      <p>
-        Do not attempt to abuse the service, upload malicious files, or access other users&apos;
-        workspaces. File retention and download expiry are described in the Privacy Policy.
-      </p>
-    </InfoPage>
-  );
-}
+import InfoPage from "@/components/InfoPage"
+import {meta} from "@/lib/site"
+export const metadata=meta("/terms","Terms of service","Your responsibilities when preparing and sharing documents.")
+export default function Page(){return <InfoPage title="Terms of service" intro="Your responsibilities when preparing and sharing documents."><p>Use ChangeKaro only for lawful tasks on documents you have permission to process. Do not misuse the service or impersonate another person. Keep backups and check results for accuracy and readability. Availability and conversion quality can vary. Only the receiving authority can decide whether a file is acceptable.</p></InfoPage>}

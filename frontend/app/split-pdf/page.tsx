@@ -1,13 +1,10 @@
+import {meta} from "@/lib/site"
+import {ToolHelp} from "@/components/Public"
 import type { Metadata } from "next";
 
 import { SplitPdfStudio } from "@/components/SplitPdfStudio";
 
-export const metadata: Metadata = {
-  title: "Split PDF Online — Extract and Separate PDF Pages",
-  description:
-    "Split PDF files online with ChangeKaro. Extract selected pages, separate every page, or divide PDFs into custom page ranges. Easy, fast, and secure.",
-};
-
+export const metadata:Metadata=meta("/split-pdf","Split PDF online","Separate pages or custom ranges and download individual PDFs or a ZIP.")
 export default function SplitPdfPage() {
-  return <SplitPdfStudio />;
+  return <><SplitPdfStudio /><ToolHelp path="/split-pdf"/></>;
 }

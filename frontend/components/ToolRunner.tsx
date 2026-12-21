@@ -154,6 +154,7 @@ export default function ToolRunner({ slug }: { slug: string }) {
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-line dark:border-night-border bg-white dark:bg-night-panel p-5 shadow-card sm:p-8">
           <h2 className="text-lg font-semibold text-ink dark:text-night-text">1. Add your files</h2>
+          <p className="mb-3 text-sm">Online tool · Files go to the processing server. {slug==="translate-pdf"&&"Extracted text may reach an external translation provider. "}<a className="underline" href="/privacy">Privacy</a>{slug==="compress-pdf"&&<a className="ml-3 underline" href="/student-tools/pdf-size-controller">Set a KB limit locally</a>}{slug==="jpg-to-pdf"&&<a className="ml-3 underline" href="/student-tools/document-scanner">Combine photos locally</a>}</p>
           <UploadDropzone
             accept={tool.accept}
             multiple={tool.multiple}

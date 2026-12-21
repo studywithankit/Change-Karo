@@ -1,0 +1,26 @@
+export type Kind="photo"|"signature"|"pdf"|"kit"|"check"|"reader"|"passport"|"print"|"scan"
+export type ToolDef={path:string;name:string;hi:string;summary:string;kind:Kind;example:string}
+const entries:[string,string,string,Kind,string,string][]=[
+["photo-resizer","Photo resizer","फोटो का आकार बदलें","photo","Fit a photograph to a form’s byte and pixel limits. Compare the result before saving.","For 200 × 230 px, turn off the proportion lock, enter both dimensions and choose padding to retain the whole photo."],
+["signature-resizer","Signature resizer","हस्ताक्षर तैयार करें","signature","Trim a photographed signature, keep thin strokes visible and check its final file size.","For a 10–20 KB slot choose Between. Check dots and the ends of letters at high zoom."],
+["pdf-size-controller","PDF size controller","पीडीएफ़ का साइज़ बदलें","pdf","Measure a PDF, try smaller versions and compare a page with the original.","For under 200 KB, try Balanced first. If text is already compressed, check whether separate files are permitted."],
+["application-kit","Application kit","आवेदन किट","kit","Prepare photographs, signatures and certificates together. Save verified outputs in a ZIP.","Give each slot its own range. Empty slots are optional and only passing results enter the ZIP."],
+["document-checker","Document checker","दस्तावेज़ जाँचें","check","Check file contents, size, dimensions and format against your own requirements without changing the original.","A file called photo.jpg may contain PNG data. Convert the image instead of renaming it."],
+["requirement-reader","Requirement reader","फ़ॉर्म के निर्देश पढ़ें","reader","Read instructions from text, a screenshot or a PDF. Review every detected field before use.","Paste ‘Photo 20–50 KB JPG 200 × 230 px. Signature 10–20 KB JPG’ to create two editable entries."],
+["passport-photo-maker","Passport photo maker","पासपोर्ट फोटो बनाएँ","passport","Align a portrait with guides, choose a print size and export a photo for review.","35 × 45 mm at 300 PPI rounds to 413 × 531 pixels. The form may require a different crop."],
+["photo-print-sheet","Photo print sheet","फोटो प्रिंट शीट","print","Arrange copies of a photograph on paper and download a PDF with measured spacing.","Start with eight 35 × 45 mm photos on A4. Measure a test print at 100% scale."],
+["document-scanner","Document scanner","दस्तावेज़ स्कैन करें","scan","Capture pages, straighten the corners and combine the images into a PDF locally.","Photograph certificates on a plain surface. Keep all seals inside the crop. Check the page order before saving."],
+["/resize-image","Resize image","चित्र का आकार बदलें","photo","Set pixel dimensions or convert a physical print size into pixels.","Set just the width to 800 px to keep the source proportions."],
+["/compress-image","Compress image","चित्र छोटा करें","photo","Reduce an image by comparing real encoded file sizes.","Allow smaller dimensions if quality changes alone cannot bring a photo below 100 KB."],
+["/increase-image-size","Increase image size","फ़ाइल साइज़ बढ़ाएँ","photo","Try higher quality or larger pixel dimensions for a minimum file size.","For an 8 KB source and a 10 KB minimum, allow enlargement only if there is no fixed pixel limit."],
+["/resize-image-in-kb","Resize image in KB","केबी में आकार बदलें","photo","Check an inclusive range or a strict upload limit using exact bytes.","An inclusive 20–50 KB range accepts 50,000 bytes. A strict 50 KB cap excludes it."],
+["/crop-image","Crop image","चित्र काटें","photo","Select an area, adjust its proportions and remove unwanted margins.","Use a square crop for a profile image. Move the crop so both eyes remain visible."],
+["/rotate-image","Rotate image","चित्र घुमाएँ","photo","Correct a sideways scan, straighten a tilt or mirror a picture.","Turn by 90° for sideways text. Fine rotation can add corners, so review the edges."],
+["/convert-image","Convert image","चित्र का प्रारूप बदलें","photo","Re-encode a browser-readable picture as JPEG, PNG or WebP.","Prefer PNG for sharp line art. JPEG removes transparency."],
+["/jpg-to-png","JPG to PNG","जेपीजी से पीएनजी","photo","Save decoded JPEG pixels in a lossless PNG container.","Converting a scanned diagram prevents another JPEG encode but cannot restore fine print."],
+["/png-to-jpg","PNG to JPG","पीएनजी से जेपीजी","photo","Flatten transparent areas onto a chosen colour and encode a JPEG.","Select white behind a transparent signature and inspect pale strokes."],
+["/webp-to-jpg","WebP to JPG","वेबपी से जेपीजी","photo","Convert a WebP photograph to JPEG for forms without WebP support.","Use a still photo. Animated WebP conversion keeps one frame only after confirmation."],
+["/change-image-dpi","Change image DPI","चित्र का डीपीआई बदलें","photo","Write print resolution to JPEG or PNG and verify the saved density.","A 600-pixel image at 300 PPI prints two inches wide. Density alone adds no pixels."]]
+export const students:ToolDef[]=entries.map(([slug,name,hi,kind,summary,example])=>({path:slug.startsWith("/")?slug:"/student-tools/"+slug,name,hi,kind,summary,example}))
+export const findStudent=(path:string)=>students.find(t=>t.path===path)
+export const studentPath=(kind:Kind)=>students.find(t=>t.kind===kind)!.path

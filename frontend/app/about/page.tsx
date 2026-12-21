@@ -1,23 +1,4 @@
-import InfoPage from "@/components/InfoPage";
-
-export default function AboutPage() {
-  return (
-    <InfoPage
-      title="About ChangeKaro"
-      intro="Free, straightforward PDF tools for everyone."
-    >
-      <p>
-        ChangeKaro is a PDF processing website built on a simple idea: everyday document tasks
-        should not require a subscription, an account or technical knowledge.
-      </p>
-      <p>
-        Every tool that is live on this site is free to use. Tools that are still being developed
-        are clearly marked and are not presented as working features.
-      </p>
-      <p>
-        Processing happens on our servers, files are kept in isolated workspaces, and temporary
-        documents are deleted automatically.
-      </p>
-    </InfoPage>
-  );
-}
+import InfoPage from "@/components/InfoPage"
+import {meta} from "@/lib/site"
+export const metadata=meta("/about","About ChangeKaro","A free toolkit for everyday PDFs and student forms.")
+export default function Page(){return <InfoPage title="About ChangeKaro" intro="A free toolkit for everyday PDFs and student forms."><p>ChangeKaro helps students and other users resize images, check file limits and work with PDFs without registration. Student Tools run locally. Many PDF conversions use a server. This independent project has no affiliation with examination authorities. See <a className="underline" href="/how-it-works">how it works</a>.</p></InfoPage>}

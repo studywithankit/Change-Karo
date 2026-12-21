@@ -5,6 +5,11 @@ const columns = [
   {
     title: "Product",
     links: [
+      { label: "Student Tools", href: "/student-tools" },
+      { label: "Guides", href: "/guides" },
+      { label: "How it works", href: "/how-it-works" },
+      { label: "Supported formats", href: "/supported-formats" },
+      { label: "Changelog", href: "/changelog" },
       { label: "About Us", href: "/about" },
       { label: "All Tools", href: "/tools" },
       { label: "Help and Support", href: "/help" },
@@ -30,10 +35,10 @@ export default function Footer() {
               <RefreshCw size={20} strokeWidth={2.5} />
             </span>
             <span className="text-lg font-bold text-ink dark:text-night-text">
-              Change<span className="text-primary dark:text-[#FF8A93]">Karo</span>
+              Change<span className="text-[#bf2533] dark:text-[#FF8A93]">Karo</span>
             </span>
           </div>
-          <p className="mt-4 max-w-md text-sm leading-6 text-muted dark:text-night-muted">
+          <p className="mt-4 max-w-md text-sm leading-6 text-[#555862] dark:text-night-muted">
             Free PDF tools for everyone. Convert, organize, edit and secure documents without an
             account, subscription or advertisement.
           </p>
@@ -45,7 +50,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-3">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted hover:text-primary dark:text-night-muted">
+                  <Link prefetch={false} href={link.href} className="text-sm text-[#555862] hover:text-[#bf2533] dark:text-night-muted">
                     {link.label}
                   </Link>
                 </li>
@@ -56,9 +61,9 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line dark:border-night-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-night-muted">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-[#555862] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-night-muted">
           <p>© {new Date().getFullYear()} ChangeKaro. All rights reserved.</p>
-          <p>Free to use. No account required. Files are deleted automatically.</p>
+          <p>Free to use. No account required. Check each tool’s privacy details.</p>
         </div>
       </div>
     </footer>

@@ -81,7 +81,7 @@ export function ToolDirectory({ full = false }: { full?: boolean }) {
 const steps = [
   { icon: UploadCloud, title: "Upload your document", text: "Drag and drop files or browse from your device. No account required." },
   { icon: MousePointer2, title: "Select your operation", text: "Choose the PDF tool you need and adjust its options." },
-  { icon: Download, title: "Download the result", text: "We process the file on our servers and give you a download link." },
+  { icon: Download, title: "Download the result", text: "Check your result and save it before leaving the page." },
 ];
 
 export function HowItWorks() {
@@ -111,10 +111,10 @@ const benefits = [
   { icon: Sparkles, text: "Completely free" },
   { icon: UserCheck, text: "No account required" },
   { icon: MousePointer2, text: "Easy to use" },
-  { icon: ShieldCheck, text: "Private document processing" },
+  { icon: ShieldCheck, text: "Browser-based student tools" },
   { icon: Laptop, text: "Works on mobile and desktop" },
   { icon: CheckCircle2, text: "Multiple PDF tools" },
-  { icon: Gauge, text: "Fast, server-side processing" },
+  { icon: Gauge, text: "Local student tools and server PDF jobs" },
   { icon: LockKeyhole, text: "No unnecessary advertisements" },
 ];
 
@@ -150,11 +150,11 @@ const faqs = [
   },
   {
     question: "Are my uploaded documents secure?",
-    answer: "Uploads are validated, stored in an isolated workspace with a random name, and are never exposed as public files. Files are not used for AI training.",
+    answer: "Student Tools process files on your device. Server tools send documents to the configured API. Read the privacy page before handling sensitive files.",
   },
   {
     question: "How long are my files stored?",
-    answer: "Working files are removed shortly after processing, and finished downloads expire after a short retention window (currently 6 hours, configurable by the server operator). Nothing is kept permanently.",
+    answer: "Server job retention depends on the host and cleanup schedule. Save results promptly. Remove downloaded copies on shared devices.",
   },
   {
     question: "Which file formats are supported?",

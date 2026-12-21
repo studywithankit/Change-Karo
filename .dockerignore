@@ -11,3 +11,6 @@ storage/temp/*
 !storage/**/.gitkeep
 .tools
 backend/.deps
+
+storage/*.sqlite3*
+backend/.pytest_cache

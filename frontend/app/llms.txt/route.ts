@@ -1,0 +1,4 @@
+import {origin,directory} from "@/lib/site"
+export const dynamic="force-static"
+export function GET(){
+return new Response(["# ChangeKaro","> Free browser tools for online forms and a PDF toolkit. No registration. Portal acceptance is determined by the receiving authority.","","## Start here",...["student-tools","tools","guides","supported-formats","how-it-works","privacy","contact","tools.json"].map(path=>"- ["+path+"]("+origin+"/"+path+")"),"","## Tools",...directory.map(d=>"- ["+d.name+"]("+d.url+") — "+d.description+" "+d.processing+"."),"","Use public pages for guidance. Never put personal data or file contents in links. File selection, processing and export require the user's control."].join("\n"),{headers:{"Content-Type":"text/plain; charset=utf-8"}})}

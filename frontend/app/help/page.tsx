@@ -1,24 +1,4 @@
-import InfoPage from "@/components/InfoPage";
-
-export default function HelpPage() {
-  return (
-    <InfoPage title="Help and Support" intro="A few things that often help.">
-      <p>
-        <strong>Upload fails:</strong> check that the file type matches the tool and that the file
-        is under the size limit shown on the tool page.
-      </p>
-      <p>
-        <strong>Nothing happens after uploading:</strong> keep the tab open while the job finishes.
-        Downloads are only available once processing completes successfully.
-      </p>
-      <p>
-        <strong>Download link stopped working:</strong> finished files expire after the retention
-        window. Run the tool again to get a fresh file.
-      </p>
-      <p>
-        <strong>A tool is marked &ldquo;Soon&rdquo;:</strong> it has not been implemented yet and is
-        not clickable. Only working tools can be opened.
-      </p>
-    </InfoPage>
-  );
-}
+import InfoPage from "@/components/InfoPage"
+import {meta} from "@/lib/site"
+export const metadata=meta("/help","Help and support","Resolve file errors and check results before submission.")
+export default function Page(){return <InfoPage title="Help and support" intro="Resolve file errors and check results before submission."><p>For a rejected file, check actual bytes, extension and exact dimensions with the <a className="underline" href="/student-tools/document-checker">document checker</a>. Try a smaller image if memory is low. For a password prompt use only an authorised password. Keep the tab open until processing finishes.</p><p>If a server tool fails, check your connection and server configuration. Expired links require a new job. <a className="underline" href="/contact">Report a reproducible issue</a> without attaching your document.</p></InfoPage>}

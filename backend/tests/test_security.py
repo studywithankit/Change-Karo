@@ -53,3 +53,17 @@ def test_secure_filename_hides_original_name() -> None:
 
 def test_download_name_is_sanitised() -> None:
     assert safe_download_name("../../merged.pdf") == "merged.pdf"
+
+
+def test_document_endpoints_are_private_even_on_validation_errors() -> None:
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    # Skip lifespan so the test never starts the worker or sweeps actual storage.
+    client = TestClient(app)
+    for route in ("/api/jobs", "/api/editor/render"):
+        response = client.post(route)
+        assert 400 <= response.status_code < 500
+        assert "no-store" in response.headers["cache-control"]
+        assert "noindex" in response.headers["x-robots-tag"]
+        assert response.headers["referrer-policy"] == "no-referrer"
