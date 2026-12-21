@@ -37,7 +37,7 @@ function fileLink(job: Job, index: number): string {
 export default function ToolRunner({ slug }: { slug: string }) {
   const tool = getTool(slug);
   const [files, setFiles] = useState<File[]>([]);
-  const [options, setOptions] = useState<Record<string, string | number | boolean>>({});
+  const [options, setOptions] = useState<Record<string, string | number | boolean>>(() => tool ? initialOptions(tool) : {});
   const [phase, setPhase] = useState<Phase>("idle");
   const [jobId, setJobId] = useState<string | null>(null);
   const [job, setJob] = useState<Job | null>(null);
@@ -248,7 +248,7 @@ export default function ToolRunner({ slug }: { slug: string }) {
           <div className="mt-8 border-t border-line dark:border-night-border pt-6">
             <h2 className="text-lg font-semibold text-ink dark:text-night-text">{tool.options.length > 0 ? "3. Process" : "2. Process"}</h2>
             <button type="button" onClick={handleProcess} disabled={isBusy || files.length === 0 || phase === "done"} className="btn-primary mt-4 w-full sm:w-auto">
-              {isBusy ? <><Loader2 size={17} className="animate-spin" /> Working…</> : <>{tool.name}</>}
+              {isBusy ? <><Loader2 size={17} className="animate-spin" /> Working…</> : <>{phase==="error"?"Retry "+tool.name:tool.name}</>}
             </button>
 
             {isBusy && (

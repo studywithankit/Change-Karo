@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+  /><title>ChangeKaro · Private search review</title>
+  <style>
+    body {
+      font: 16px/1.55 system-ui;
+      background: #f1f5fa;
+      color: #15273f;
+      margin: 4vw auto;
+      width: min(1150px, 92vw);
+    }
+    header,
+    section,
+    fieldset {
+      background: white;
+      border: 1px solid #d2deec;
+      padding: 1rem;
+      border-radius: 14px;
+      margin: 12px 0;
+      overflow: auto;
+    }
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      min-width: 0;
+    }
+    label {
+      display: grid;
+      max-width: 100%;
+    }
+    input,
+    button,
+    select {
+      font: inherit;
+      padding: 0.4rem;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 0.4rem;
+      text-align: right;
+      border-bottom: 1px solid #dee6ef;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    h1,
+    h2 {
+      margin: 0;
+      color: #145773;
+    }
+    strong {
+      display: inline-block;
+      padding: 1em;
+      background: #d5f2e7;
+      border-radius: 8px;
+      margin: 0.25em;
+    }
+    small {
+      display: block;
+    }
+    button {
+      cursor: pointer;
+    }
+  </style>
+  <header>
+    <h1>ChangeKaro · Search review</h1>
+    Local only. Choose one export per period with matching dimensions and
+    comparable dates. Switch files for separate Search Console tabs. Nothing is
+    saved. Position is an impression-weighted average, not a live rank.
+    <fieldset>
+      <label>Current CSV<input id="current" type="file" accept=".csv" /></label
+      ><label
+        >Previous CSV (optional)<input
+          id="previous"
+          type="file"
+          accept=".csv" /></label
+      ><button id="clear">Clear data</button>
+    </fieldset>
+    <fieldset id="filters">
+      <legend>Current period and shared filters</legend>
+      <label>From<input id="from" type="date" /></label
+      ><label>Through<input id="to" type="date" /></label
+      ><label>Country<select id="country"></select></label
+      ><label>Device<select id="device"></select></label
+      ><label>Page contains<input id="page" /></label
+      ><label
+        >CTR below (%)<input
+          id="threshold"
+          type="number"
+          min="0"
+          max="100"
+          value="2"
+      /></label>
+    </fieldset>
+    <small
+      >Previous file uses its full date range. Controls require corresponding
+      columns. Missing rows in either period are excluded from comparisons.
+      Anonymous queries and export limits may reduce totals.</small
+    >
+  </header>
+  <main id="report" aria-live="polite">Choose an exported CSV to start.</main>
+  <script src="report.js"></script>
+</html>

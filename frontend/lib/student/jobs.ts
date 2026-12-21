@@ -12,7 +12,8 @@ const cancel=()=>{stop();reject(new DOMException("Cancelled","AbortError"))}
 s.addEventListener("abort",cancel,{once:true})
 worker.onmessage=({data})=>{if(data.n){progress(data.n);return}stop();if(data.error)reject(Error(data.error));else resolve(data.output)}
 worker.onerror=()=>{stop();reject(Error("Image worker unavailable. Try a smaller file or reload."))}
-worker.postMessage({file,edit})
+worker.onmessageerror=()=>{stop();reject(Error("Cannot read the worker result. Try a smaller file."))}
+try{worker.postMessage({file,edit})}catch(e){stop();reject(e)}
 })}
 export const defaultLabels=["Photograph","Signature","Class 10 certificate","Class 12 certificate","Graduation certificate","ITI certificate","Category certificate","Income certificate","Domicile certificate","Identity document","Additional document"]
 export function slot(label:string,index:number){

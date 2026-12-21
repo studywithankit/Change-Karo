@@ -12,7 +12,7 @@ const src=async path=>(await fetch(base+path)).text()
 const urls=Array.from((await src("/sitemap.xml")).matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]))
 const paths=new Set(urls.map(u=>u.pathname)),titles=new Set(),descs=new Set(),links=new Set()
 let schemas=0
-check(paths.size===77&&paths.size===urls.length,"sitemap",paths.size)
+check(paths.size===81&&paths.size===urls.length,"sitemap",paths.size)
 const tools=JSON.parse(await src("/tools.json")).tools
 check(tools.length===52&&tools.every(t=>paths.has(t.path)&&t.inputs.length&&t.outputs.length&&t.processing&&t.example),"directory")
 check((await src("/robots.txt")).includes("Disallow: /api/"),"robots")

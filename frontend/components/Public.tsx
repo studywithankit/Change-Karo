@@ -1,5 +1,6 @@
 import {directory,origin} from "@/lib/site"
-import {guides} from "@/lib/guides"
+import {pathway} from "@/lib/topics"
+import {Example} from "./Examples"
 import {students,studentPath,type ToolDef} from "@/lib/student/catalog"
 import {Workspace} from "./student/Workspace"
 export function Schema({data}:{data:Record<string,unknown>}){
@@ -13,8 +14,8 @@ export function Links({list}:{list:{name:string;path:string}[]}){return <div cla
 export function ToolHelp({path}:{path:string}){
 const d=directory.find(i=>i.path===path)!
 const student=students.find(s=>s.path===path)
-const local=d.processing==="Browser",related=student?students.filter(s=>s.path!==path&&["photo","signature","check","kit","pdf"].includes(s.kind)).slice(0,5):directory.filter(i=>["/merge-pdf","/split-pdf","/edit-pdf","/student-tools/pdf-size-controller","/student-tools/document-scanner"].includes(i.path)&&i.path!==path)
-const guide=guides.find(g=>g.tool===(student?studentPath(student.kind):d.id==="jpg-to-pdf"?studentPath("scan"):studentPath("pdf")))||guides[0]
+const local=d.processing==="Browser"
+const {related,guide,topic}=pathway(path)
 return <section className="st st-stack">
 <Schema data={{"@type":"WebApplication",name:d.name,url:d.url,description:d.description,operatingSystem:"Any",applicationCategory:"UtilitiesApplication",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"INR"}}}/>
 {!student&&<Crumbs path={path} name={d.name} parent="/tools"/>}
@@ -24,5 +25,5 @@ return <section className="st st-stack">
 <p><strong>Input</strong> · {d.inputs.join(", ")}<br/><strong>Output</strong> · {d.outputs.join(", ")}</p>
 <details><summary>What can affect the result?</summary><p>{d.limitations} {student?"The portal may have extra rules such as live capture. Only the issuing authority can confirm acceptance.":"Avoid changing signed documents. Keep a backup of the original."}</p></details>
 <details><summary>Where does my file go?</summary><p>{local?"This tool processes files in your browser. Downloaded copies stay on your device until you remove them.":d.id==="split-pdf"?"Individual pages are prepared locally. Creating a ZIP can use the server.":"This workflow sends documents to the configured processing server and needs an internet connection."} <a href="/privacy">Privacy details</a></p></details>
-<a href={guide.path}>{guide.title} →</a></article><h2>Related tools</h2><Links list={related}/><a href="/pdf-editor">Open the full PDF editor →</a></section>}
+<Example id={d.id}/><details><summary>{topic.question}</summary><p>{topic.answer}</p></details><a href={"/topics#"+topic.id}>{topic.name} workflow</a><a href="/file-size-calculator">Calculate a byte limit and print a checklist</a><a href={guide.path}>{guide.title} →</a></article><h2>Related tools</h2><Links list={related}/>{path!=="/edit-pdf"&&!related.some(t=>t.path==="/edit-pdf")&&<a href="/edit-pdf">Open the full PDF editor →</a>}</section>}
 export function StudentPage({d}:{d:ToolDef}){return <><div className="st st-stack"><Crumbs name={d.name} path={d.path} parent="/student-tools"/><Workspace key={d.path} tool={d}/></div><ToolHelp path={d.path}/></>}

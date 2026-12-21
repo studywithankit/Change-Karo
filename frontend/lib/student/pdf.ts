@@ -118,7 +118,10 @@ if(/\/(FlateDecode|DCTDecode|JPXDecode)\b/.test(sample))warnings.push("Some stre
 let best=result(file,input,input,t,true,"Original bytes",warnings)
 if(signed||protectedFile||best.passed&&!o.raster)return best
 check(!o.raster||o.consent,"Confirm the loss of searchable text, links, forms, tags, annotations, attachments and bookmarks first.")
-const qs=o.mode==="preserve"?[0]:o.mode==="custom"?[0,o.quality]:o.mode==="strong"?[0,70,48,30]:[0,84,68]
+// A PDF target is measured in bytes. Three trial qualities were insufficient for
+// image-heavy scans, which could leave a 246 KB result for a 200 KB limit. Keep
+// the search bounded, but cover the lower qualities before reporting a miss.
+const qs=o.mode==="preserve"?[0]:o.mode==="custom"?[0,o.quality]:o.mode==="strong"?[0,80,68,56,46,38,30,24,20,16,12,10]:[0,88,78,68,58,50,42,34,28,22,16]
 let count=0
 for(const q of o.raster?(o.mode==="custom"?[o.quality]:[90,72,50,32]):qs){
 abort(signal)

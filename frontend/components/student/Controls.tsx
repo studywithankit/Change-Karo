@@ -34,7 +34,7 @@ return <><Select label="Required format" value={v.format} set={format=>set({form
 <Tick label="Opaque only" on={v.opaque} set={opaque=>set({opaque})}/></div>}</>}
 export function SheetFields({v,set}:{v:typeof paper;set:(p:Partial<typeof paper>)=>void}){
 const t=useT()
-return <><h3>{t("Print layout")} · mm</h3>
+return <><h2>{t("Print layout")} · mm</h2>
 <div className="st-row">{([["A4",210,297],["A5",148,210],["4 × 6",101.6,152.4],["5 × 7",127,177.8],["Letter",215.9,279.4]] as const).map(([l,width,height])=><button key={l} onClick={()=>set({width,height})}>{l}</button>)}</div>
 <div className="st-grid">{(["width","height","photoW","photoH","margin","gapX","gapY","copies"] as const).map((k,i)=><Num key={k} n={v[k]} label={["Paper width","Paper height","Photo width","Photo height","Margins","Column gap","Row gap","Copies"][i]} step={i===7?1:.1} set={n=>set({[k]:n})}/>)}</div>
 <Tick label="Landscape" on={v.landscape} set={landscape=>set({landscape})}/><Tick label="Cutting lines" on={v.lines} set={lines=>set({lines})}/><Tick label="Solid borders" on={v.border} set={border=>set({border})}/>

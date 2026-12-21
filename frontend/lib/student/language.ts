@@ -1,4 +1,5 @@
 export const hindi:Record<string,string>={
+"Retry processing":"फिर से प्रक्रिया चलाएँ",
   "Files stay on this device. No account needed.": "फ़ाइलें इसी डिवाइस पर रहती हैं। खाते की ज़रूरत नहीं है।",
   "Start over": "फिर से शुरू करें",
   "Choose file": "फ़ाइल चुनें",
@@ -54,6 +55,9 @@ export const hindi:Record<string,string>={
   "Download file": "फ़ाइल डाउनलोड करें",
   "Download original": "मूल फ़ाइल डाउनलोड करें",
   "Download outside target": "सीमा से बाहर की फ़ाइल डाउनलोड करें",
+  "Download best attempt": "सबसे अच्छा प्रयास डाउनलोड करें",
+  "Required": "ज़रूरी",
+  "Actual": "वास्तविक",
   "File extension": "फ़ाइल एक्सटेंशन",
   "File size": "फ़ाइल का आकार",
   "Format": "प्रारूप",

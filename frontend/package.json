@@ -7,6 +7,12 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "postbuild": "node scripts/seo.cjs && node tests/seo-negative.cjs && node scripts/review.cjs",
+    "seo:audit": "node scripts/seo.cjs",
+    "seo:live": "node scripts/seo.cjs --live && node tests/public.cjs",
+    "test:report": "node tests/report.cjs && node tests/dashboard.cjs",
+    "seo:review": "node scripts/seo.cjs --external && node scripts/review.cjs",
+    "seo:measure": "node scripts/measure.cjs",
     "test:editor": "node tests/editor.cjs"
   },
   "dependencies": {

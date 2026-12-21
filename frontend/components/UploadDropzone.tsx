@@ -71,7 +71,7 @@ export default function UploadDropzone({
       <div
         {...getRootProps({
           role: "button",
-          "aria-label": "Choose files or drop them here",
+          "aria-label": isDragActive ? "Drop your files here" : "Drag and drop your files here or click to browse from your device",
           className: `group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center transition-all ${
             isDragActive
               ? "border-primary bg-primary-soft dark:bg-primary/10"

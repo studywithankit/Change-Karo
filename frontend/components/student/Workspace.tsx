@@ -9,7 +9,9 @@ import {type ToolDef,type Kind} from "@/lib/student/catalog"
 import {Locale,useT,UploadBox,Preview,Order,Output,Facts,Num,TargetFields} from "./shared"
 import {Crop,Adjust} from "./Adjust"
 import {CheckFields,PdfFields,SheetFields,verify,spec,options} from "./Controls"
-import {Kit,Reader} from "./Kit"
+import dynamic from "next/dynamic"
+const Kit=dynamic(()=>import("./Kit").then(m=>m.Kit))
+const Reader=dynamic(()=>import("./Kit").then(m=>m.Reader))
 import {Offline} from "./Offline"
 import {useLanguage} from "./Language"
 
@@ -152,6 +154,7 @@ return <div className="st-stack">
 {!checker&&(res||live)&&<Preview label={res?"Result":"Draft"} blob={res?.blob??live} page={page} password={o.password}/>}</div></div>
 {warning&&<p role="alert">{t(warning)}</p>}</>}
 <div className="st-stack" tabIndex={-1} ref={output}>
+{!busy&&info&&(err||done.some(item=>item.error))&&<button onClick={run}>{t("Retry processing")}</button>}
 {done[index]?.error&&<p role="alert">{t(done[index].error!)}</p>}
 {res&&<><Output res={res} label={done[combined?0:index].label} checker={checker}/>
 {isPDF&&!res.passed&&<div className="st-row"><a href="/split-pdf">{t("Split PDF")}</a><a href="/remove-pages">{t("Remove pages (server)")}</a></div>}

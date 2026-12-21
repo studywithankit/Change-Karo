@@ -14,7 +14,7 @@ export default function HomePage() {
       <Find/>
       <PopularTools />
       <ToolDirectory />
-      <HowItWorks />
+      <nav className="st st-links" aria-label="Planning"><a href="/topics">Browse document tasks and troubleshooting</a><a href="/file-size-calculator">Calculate an upload limit</a></nav><HowItWorks />
       <WhyUs />
       <FAQ />
     </>

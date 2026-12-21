@@ -1,0 +1,7 @@
+# Internal link evidence
+
+The production crawl reached 81 of 81 sitemap URLs from /. The independent public test discovered 84 internal path targets including non-sitemap resources. Zero missing sitemap pages and zero unresolved internal targets in those checks. Root navigation links to /topics and /file-size-calculator. The directory, breadcrumb hierarchy, task sections and guides provide multiple paths without a new list in the footer.
+
+lib/site.ts defines the 52-tool directory. lib/guides.ts owns guide steps and primary tools. lib/topics.ts groups the records, chooses related tools and maps a guide to its subject. components/Public.tsx renders related tasks below controls. Old circular next-guide order and default PDF tutorial were replaced. /topics#topic-2 connects compression, splitting and removing pages. Topic 6 covers resizing, cropping and conversion. Topic 9 pairs photos, signatures and kit slots. Topic 3 connects images, PDF size and validation.
+
+The production gate traverses actual anchor destinations from home. A pair of isolated pages linking to each other still fails reachability. Check fragment meaning manually when changing topic order. Run the live suite after changing legacy redirects. New pages must be registered, linked in context and reflected in the public page test count.

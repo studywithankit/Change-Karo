@@ -30,7 +30,7 @@ const presets=(arr:number[])=><div className="st-row">{arr.map(n=><button key={n
 let message=""
 try{const b=bounds(v);message=b.hi===Infinity?"≥ "+b.lo+" B":b.lo+" – "+b.hi+" B"}catch(e){message=(e as Error).message}
 return <div className="st-stack">
-<h3>{t("Required file size")}</h3>
+<h2>{t("Required file size")}</h2>
 {presets(pdf?[100,200,500,1000]:[20,50,100,200])}
 <details><summary>{t("More sizes")}</summary>{presets(pdf?[300,2000]:[10,15,25,30,40,60,80,150,250,300,500,1000,2000,5000])}</details>
 <div className="st-grid">
@@ -69,13 +69,15 @@ return()=>ac.abort()
 return <figure><figcaption>{t(label)}</figcaption>{url?<img src={url} alt={t(label)} />:<small>{t(err||"Reading file…")}</small>}</figure>}
 export function Output({res,label="prepared",checker=false}:{res:Result;label?:string;checker?:boolean}){
 const t=useT()
+const requirement=res.target.mode==="under"?`${t("Under")} ${res.target.max} ${res.target.unit}`:res.target.mode==="atMost"?`${t("At most")} ${res.target.max} ${res.target.unit}`:res.target.mode==="between"?`${res.target.min}–${res.target.max} ${res.target.unit}`:res.target.mode==="minimum"?`${t("At least")} ${res.target.min} ${res.target.unit}`:t("No size limit")
 return <div className={"st-stack st-out "+(res.passed?"pass":"warn")} role="status">
 <h3>{res.passed?<CheckCircle2 size={20}/>:<AlertTriangle size={20}/>}{t(res.passed?"Requirements met":"Needs attention")}</h3>
 <Facts info={res.output}/>
+<div className="st-result-size"><strong>{t("Required")}: {requirement}</strong><strong>{t("Actual")}: {size(res.blob.size)}</strong></div>
 <small>{t(res.details)}</small>
 {res.checks.map(([key,ok])=><span key={key}>{ok?"✓":"✗"} {t(key)} · {t(ok?"Passed":"Needs correction")}</span>)}
 {res.warnings.map((w,i)=><small key={i}>{t(w)}</small>)}
-{!checker&&<button className={res.passed?"main":""} onClick={()=>download(res.blob,safeName(label,res.output.format))}><Download size={17}/>{t(res.preserved?"Download original":res.passed?"Download file":"Download outside target")}</button>}
+{!checker&&<button className={res.passed?"main":""} aria-label={t(res.preserved?"Download original":res.passed?"Download file":"Download best attempt")+" · "+size(res.blob.size)} onClick={()=>download(res.blob,safeName(label,res.output.format))}><Download size={17}/>{t(res.preserved?"Download original":res.passed?"Download file":"Download best attempt")} · {size(res.blob.size)}</button>}
 </div>}
 export function Order({move,first,last}:{move:(n:number)=>void;first:boolean;last:boolean}){
 const t=useT()

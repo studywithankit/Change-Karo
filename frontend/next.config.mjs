@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+const developmentEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
 const nextConfig = {
   reactStrictMode: true,
   agentRules: false,
@@ -17,8 +18,9 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {source:"/:name(application-kit-example-600|application-kit-example-1200|photo-resizer-example-600|photo-resizer-example-1200).:ext(webp|avif)",headers:[{key:"Cache-Control",value:"public, max-age=86400, stale-while-revalidate=604800"}]},
       {source:"/sw.js",headers:[{key:"Cache-Control",value:"no-cache"}]},
-      {source:"/student-tools/:path*",headers:[{key:"Content-Security-Policy",value:"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'"}]},
+      {source:"/student-tools/:path*",headers:[{key:"Content-Security-Policy",value:`default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${developmentEval} blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'`}]},
       {
         source: "/(.*)",
         headers: [

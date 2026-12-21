@@ -160,3 +160,5 @@ body :is(button, a, select, input, textarea, [tabindex]):focus-visible {
   .format-controls > div, .format-controls label { max-width: 100%; }
   .format-controls input[type=number] { font-size: 16px; }
 }
+
+.st a.btn-primary,.st a.btn-primary:hover,a.btn-primary.mt-5{background:#a31532;color:white}

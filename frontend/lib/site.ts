@@ -3,12 +3,22 @@ import {TOOLS} from "./tools"
 import {students} from "./student/catalog"
 export const origin=(process.env.NEXT_PUBLIC_SITE_URL||"https://change-karo-u4y4.vercel.app").replace(/\/+$/,"")
 export function meta(path:string,title:string,description:string):Metadata{
-const url=origin+path,images=[origin+"/ck-512.png"]
-return {title,description,alternates:{canonical:url},openGraph:{title,description,url,siteName:"ChangeKaro",type:"website",locale:"en_IN",images},twitter:{card:"summary",title,description,images}}}
+const titles:Record<string,string>={
+"/student-tools/photo-resizer":"Resize a form photo to 20–50 KB",
+"/student-tools/signature-resizer":"Resize a signature to 10–20 KB",
+"/student-tools/pdf-size-controller":"Compress a PDF to a 200 KB target",
+"/student-tools/application-kit":"Prepare photos, signatures and PDFs together",
+"/edit-pdf":"Free online PDF editor without registration",
+"/merge-pdf":"Merge PDF files without registration",
+"/resize-image-in-kb":"Resize an image to 50 KB or a custom limit",
+"/student-tools/document-checker":"Check photo size and format for an application"}
+title=titles[path]??title
+const url=origin+path,images=[origin+(path==="/student-tools/application-kit"?"/application-kit-preview.png":"/ck-512.png")]
+return {title,description,alternates:{canonical:url},openGraph:{title,description,url,siteName:"ChangeKaro",type:"website",locale:"en_IN",images},twitter:{card:path==="/student-tools/application-kit"?"summary_large_image":"summary",title,description,images}}}
 export const infoPages:Record<string,[string,string,string]>={
 "how-it-works":["How ChangeKaro works","Choose between browser processing and server tools for your documents.","Student Tools reads a file after you choose it. The browser checks its contents, measures bytes and creates a separate result for you to inspect. Keep the original. Server tools submit jobs to the configured API. Stay online and save the result before its link expires. The full editor also saves drafts in browser storage."],
 "supported-formats":["Supported formats and limits","Check which pictures, scans and PDFs can be opened or saved on your device.","Try JPEG, PNG, WebP or BMP. AVIF and HEIC depend on your browser and file structure. Export still JPEG, PNG or WebP where supported. If conversion fails, save a JPEG in your gallery. Local limits include 40 MB per image, 8 or 24 megapixels depending on device memory, 100 MB and 150 pages per PDF. Lower limits can apply on a phone. Office conversions in the PDF directory need a configured server."],
-changelog:["ChangeKaro changelog","Follow changes to document handling, browser support and the tool directory.","21 December 2026 · Student Tools adds photo, signature and PDF size checks, an application checklist, print sheets, scanning and local reading of notices. The new guides explain file sizes and common upload problems. The existing PDF editor and server tools remain separate workflows."]}
+changelog:["ChangeKaro changelog","Follow changes to document handling, browser support and the tool directory.","21 December 2026 · Added a task directory, upload calculator and printable checklist. Student Tools adds photo, signature and PDF size checks, an application checklist, print sheets, scanning and local reading of notices. The new guides explain file sizes and common upload problems. The existing PDF editor and server tools remain separate workflows."]}
 const outputs:Record<string,string[]>={"pdf-to-word":["DOCX"],"pdf-to-excel":["XLSX"],"pdf-to-powerpoint":["PPTX"],"pdf-to-jpg":["JPEG","ZIP"],"split-pdf":["PDF","ZIP"],"compare-pdf":["PDF","TXT"],"translate-pdf":["PDF","TXT"],"ai-summarizer":["TXT"],"pdf-to-markdown":["Markdown"]}
 const tips:Record<string,string>={
 "merge-pdf":"For an application with a cover letter and two certificates, place the letter first. Check the page order before merging.",
@@ -48,4 +58,4 @@ const appTools=students.map(({path,name,summary,kind,example})=>{
 const pdf=kind==="pdf",mixed=["kit","reader","check"].includes(kind),photo=["photo","signature","passport"].includes(kind)
 return {id:path.split("/").pop()!,name,path,url:origin+path,description:summary,example,operations:[kind],processing:"Browser",inputs:pdf?["PDF"]:mixed?[...images,"PDF",...(kind==="reader"?["text"]:[])]:images,outputs:photo?["JPEG","PNG","WebP"]:kind==="check"?["On-screen report"]:kind==="reader"?["Editable requirements"]:kind==="kit"?["JPEG","PNG","WebP","PDF","ZIP","JSON"]:["PDF"],configuration:kind==="reader"?["text","exam category"]:kind==="print"?["paper","margins","gaps","copies"]:["size limits",...photo||mixed?["width","height","format","PPI"]:pdf?["compression","quality","raster"]:["page order","crop"]],limitations:pdf?"Up to 100 MB and 150 pages. Signed and protected files may only be inspected. A target size may be impossible.":kind==="reader"?"Review every field. OCR can miss numbers or merge lines. Only the first 30,000 characters are used.": "Up to 40 MB per image. Starred formats need browser decoder support. Device memory and source quality limit the result."}})
 export const directory=[...appTools,...TOOLS.map(t=>({id:t.slug,name:t.name,path:"/"+t.slug,url:origin+"/"+t.slug,description:t.description,example:tips[t.slug],operations:[t.category,t.name],processing:t.slug==="crop-pdf"?"Browser":t.slug==="split-pdf"?"Browser and server for ZIP":t.slug==="edit-pdf"?"Browser drafts and server":"Server",inputs:t.accept.filter(v=>v.startsWith(".")),outputs:outputs[t.slug]||["PDF"],configuration:t.options.map(v=>v.key),limitations:t.note||"Check the result before use. File limits and available converters depend on the deployment."}))]
-export const locations=["/","/tools","/about","/privacy","/terms","/contact","/help","/student-tools","/guides",...Object.keys(infoPages).map(k=>"/"+k),...directory.map(t=>t.path)]
+export const locations=["/topics","/file-size-calculator","/","/tools","/about","/privacy","/terms","/contact","/help","/student-tools","/guides",...Object.keys(infoPages).map(k=>"/"+k),...directory.map(t=>t.path)]
