@@ -81,7 +81,7 @@ if(!H)H=Math.max(1,Math.round(W*rh/rw))
 guard(W,H)
 const factor=preview?Math.min(1,1000/Math.max(W,H)):1
 W=Math.max(1,Math.round(W*factor));H=Math.max(1,Math.round(H*factor))
-const base=surface(tw,th);context(base).drawImage(img,0,0,tw,th);img.close()
+const base=surface(tw,th);context(base).drawImage(img,0,0,tw,th)
 perspective(base,s.points);enhance(base,s)
 const out=surface(W,H),ctx=context(out)
 if(s.format==="jpg"||s.remove||s.marks.length){ctx.fillStyle=s.background;ctx.fillRect(0,0,W,H)}
